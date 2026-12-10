@@ -16,7 +16,10 @@
 - 绝境求生：一局一次，T65 禁用，只救金钱/民心崩盘（同前几关口径）。
 - 尾声 T66-T69「俘获斯科特远征军」：一次决断，军事定俘获规模，
   外交定能否保住成果，尾声分不计入主线评级。
-- 评级线按系列方法：低噪声近最优最高合计的 85%/70%（见 balance-report）。
+- 评级线按系列方法：零模式束搜索最优合计的 85%/70% 下取整（见 grade）。
+- 行动随回合变化（v2.10，复制第 1 关 v2.8）：分章 + 解锁/上锁 +
+  效果窗口 + 改名，见下文“回合窗口”一节。卡牌、开局、税入、
+  绝境求生规则一字不动。
 
 用法：
     python3 sim.py --strategy balanced --games 3000 --seed 0
@@ -49,6 +52,7 @@ ACTIONS = {
         {"id": "drill",           "name": "操练新军",           "fx": (-3, 0, 4, 0)},
         {"id": "fortify_capital", "name": "加固墨西哥城外防线", "fx": (-6, 1, 2, 0)},
         {"id": "patrol",          "name": "山地巡逻与护送",     "fx": (-3, 2, 3, 0)},
+        {"id": "rainy_hold",      "name": "雨季留守",           "fx": (-3, 1, 2, 0)},
         {"id": "raid_supply",     "name": "袭扰美军补给线",     "fx": (3, -1, 2, -2)},
         {"id": "trap_prep",       "name": "巷战布防与藏粮",     "fx": (-5, 0, 1, 0)},
     ],
@@ -62,6 +66,92 @@ ACTIONS = {
 }
 ACTION_BY_ID = {a["id"]: a for cat in ACTIONS.values() for a in cat}
 ACTION_CATEGORY = {a["id"]: cat for cat, acts in ACTIONS.items() for a in acts}
+
+# ---------------------------------------------------------------- 回合窗口
+# 行动随回合变化（v2.10，复制第 1 关 v2.8）：分章 + 解锁/上锁 +
+# 效果窗口 + 改名。第 1 章 T1-14 冻结；尾声 T66-69 不动；卡牌前置
+# 行动永不上锁（动员北部/中部 T1-10、联络欧洲、巷战布防）。
+CHAPTERS = (
+    (1, 14, "桑顿事件与蒙特雷之前"),
+    (15, 31, "蒙特雷至布埃纳维斯塔"),
+    (32, 50, "韦拉克鲁斯登陆至首都决战前"),
+    (51, 65, "墨西哥城决战与条约"),
+)
+
+
+def chapter_name(turn):
+    for start, end, name in CHAPTERS:
+        if start <= turn <= end:
+            return name
+    return ""
+
+
+# 新行动：雨季留守（军事，只在上锁期 T45-50 出现，见下）
+# 1847 年雨季（6-9 月）山路断绝，巡逻队出不了山，只能留守待命。
+# T45-50 = 1847-07-09 至 1847-08-28，正值雨季。
+# 严格弱于山地巡逻与护送（-3/+2/+3）：民心 +1 < +2、军事 +2 < +3，
+# 同样 -3 金钱，永远成不了无脑最优解。
+RAINY_HOLD_START = 45
+RAINY_HOLD_END = 50
+# 上锁窗口：山地巡逻与护送 T45-50，1847 年雨季山路断绝，无路可巡。
+PATROL_LOCK_START = 45
+PATROL_LOCK_END = 50
+# 效果削弱窗口（每行动每窗口只改一个数字）
+# 赈济 T15-31：蒙特雷至布埃纳维斯塔，北线战事与冬季补给困难
+# （T26 冬季补给困难）把粮款抽调上前线，赈济难民的民心号召力
+# 下降，民心 +7 -> +6。
+# （巡逻民心削弱已砍：探针显示巡逻 +2->+1 在 T15-31 要 8.3 个点，
+# 存活率 37.0% -> 28.7%，拖出 30% 下限；赈济削弱只用 1.0 个点，
+# 见 probe_stages.json。巡逻的民心是全关最常用的民心来源，
+# 动它等于动地板；赈济是缺口时才点的行动，动它只动缺口。）
+RELIEF_WEAK_START = 15
+RELIEF_WEAK_END = 31
+# 教会 T32-50：1847 年 1 月教会财产法令与波尔科斯起义疏远了教会，
+# 教会合作的民心号召力下降，民心 +3 -> +2（外交 +2 不动）。
+CHURCH_WEAK_START = 32
+CHURCH_WEAK_END = 50
+# 操练 T51-65：首都决战之后操练的是败退下来的残军，士气低落，
+# 军事 +4 -> +3。窗口含 T51：T51 行动结算在决战事件之前，
+# 探针见 probe_stages.json（D_full 与 C_church 对照，操练削弱
+# 单独只动约 0.1 个点）。
+DRILL_WEAK_START = 51
+DRILL_WEAK_END = 65
+
+
+def action_unlocked(action_id, turn):
+    """该行动在该回合是否可选（上锁的直接从列表消失）。"""
+    if action_id == "patrol":
+        return not (PATROL_LOCK_START <= turn <= PATROL_LOCK_END)
+    if action_id == "rainy_hold":
+        return RAINY_HOLD_START <= turn <= RAINY_HOLD_END
+    return True
+
+
+def action_display_name(action_id, turn):
+    """显示名：窗口内改名，窗口外恢复原名。名改了，数值一定也变了。"""
+    if action_id == "relief" and RELIEF_WEAK_START <= turn <= RELIEF_WEAK_END:
+        return "缺粮的赈济"
+    if action_id == "church" and CHURCH_WEAK_START <= turn <= CHURCH_WEAK_END:
+        return "政教风波后的争取"
+    if action_id == "drill" and DRILL_WEAK_START <= turn <= DRILL_WEAK_END:
+        return "残军操练"
+    return ACTION_BY_ID[action_id]["name"]
+
+
+def effective_fx(action_id, turn):
+    """该行动在该回合的实际效果：基础 fx 的副本再改一个数字。
+    白银出口 T32 起受封锁收益减半（+6 -> +3）是 v1 已有规则，
+    在此一并收口，play_turn / choose_actions 不再各写一份。"""
+    fx = list(ACTION_BY_ID[action_id]["fx"])
+    if action_id == "silver_trade" and turn >= 32:
+        fx[0] = 3
+    elif action_id == "relief" and RELIEF_WEAK_START <= turn <= RELIEF_WEAK_END:
+        fx[1] = 6
+    elif action_id == "church" and CHURCH_WEAK_START <= turn <= CHURCH_WEAK_END:
+        fx[1] = 2
+    elif action_id == "drill" and DRILL_WEAK_START <= turn <= DRILL_WEAK_END:
+        fx[2] = 3
+    return tuple(fx)
 
 # 随机冲击（每回合掷一次）：(概率上限, id, fx)
 SHOCKS = [
@@ -360,12 +450,11 @@ class Game:
             aid = picks[cat]
             if ACTION_CATEGORY.get(aid) != cat:
                 raise ValueError(f"turn {self.turn}: {aid} is not a {cat} action")
+            if not action_unlocked(aid, self.turn):
+                raise ValueError(f"turn {self.turn}: {aid} is locked")
             self.action_counts[aid] += 1
-            fx = list(ACTION_BY_ID[aid]["fx"])
-            # 韦拉克鲁斯陷落后（T32 起）白银出口受封锁，收益减半
-            if aid == "silver_trade" and self.turn >= 32:
-                fx[0] = 3
-            self.apply(tuple(fx))
+            # 实际效果走 effective_fx（含窗口削弱与白银 T32 减半）
+            self.apply(effective_fx(aid, self.turn))
             if aid == "mobilize_north":
                 self.mobilized_north = True
             elif aid == "mobilize_central":
@@ -433,9 +522,13 @@ class Game:
         return (grade, score)
 
 
-def grade(total, money, people, army, diplo, lines=(234, 193)):
-    """评级线按系列方法定：低噪声近最优最高合计 275 的 85%/70%
-    = 234/193（四舍五入）。短板只降一档。"""
+def grade(total, money, people, army, diplo, lines=(262, 216)):
+    """评级线按系列方法定：零模式束搜索无短板最优合计 309 的 85%/70%
+    下取整 = 262/216（v2.10；基线束宽 5000/10000 最优 307/310，改后束
+    307/310，A1 束对束通过。线取改后宽 10000 的无短板最优 309：
+    宽 10000 原始最优 310 的终局外交 14 有短板，降档后不算根基已固，
+    故以无短板最优 309 为底。旧线 234/193 来自低噪声近最优 275，
+    是低估，按补丁 1 修正，不代表难度增加）。短板只降一档。"""
     hi, lo = lines
     if total >= hi:
         g = 2
@@ -480,9 +573,9 @@ def choose_actions(game, persona, rng):
     for cat, acts in ACTIONS.items():
         best, best_score = None, None
         for a in acts:
-            fx = list(a["fx"])
-            if a["id"] == "silver_trade" and game.turn >= 32:
-                fx[0] = 3
+            if not action_unlocked(a["id"], game.turn):
+                continue
+            fx = effective_fx(a["id"], game.turn)
             score = sum(weights[i] * fx[i] for i in range(4))
             # 战略加成：牌链、首都防线、巷战陷阱
             if cfg["cards"] and game.turn <= 10:
@@ -517,8 +610,9 @@ def run_game(strategy, seed):
     game = Game(rng)
     while game.alive and game.turn <= NUM_TURNS:
         if strategy == "random":
-            picks = {cat: rng.choice(acts)["id"]
-                     for cat, acts in ACTIONS.items()}
+            picks = {cat: rng.choice(
+                [a for a in acts if action_unlocked(a["id"], game.turn)])["id"]
+                for cat, acts in ACTIONS.items()}
             for card in ("guerrilla", "europe_arms", "city_trap"):
                 if game.card_ready(card) and rng.random() < 0.5:
                     game.play_card(card)

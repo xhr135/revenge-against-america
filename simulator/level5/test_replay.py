@@ -123,12 +123,137 @@ def main():
     check("epilogue empty", g.epilogue("capture") == ("空手而归", 0))
     check("epilogue consolidate", g.epilogue("consolidate") == ("全身而退", 0))
 
-    # 评级线 234/193（最优 275 的 85%/70%），短板只降一档
-    check("grade hi", sim.grade(234, 50, 50, 90, 44) == "根基已固")
-    check("grade mid", sim.grade(193, 50, 50, 90, 3) == "根基不稳")
-    check("grade mid clean", sim.grade(193, 40, 50, 80, 23) == "勉强稳住")
-    check("grade low", sim.grade(192, 40, 50, 80, 22) == "根基不稳")
-    check("grade shortboard", sim.grade(260, 0, 70, 100, 90) == "勉强稳住")
+    # 评级线 262/216（零模式束搜索无短板最优 309 的 85%/70% 下取整），短板只降一档
+    check("grade hi", sim.grade(262, 50, 50, 90, 72) == "根基已固")
+    check("grade hi boundary", sim.grade(261, 50, 50, 90, 71) == "勉强稳住")
+    check("grade mid", sim.grade(216, 60, 60, 90, 6) == "根基不稳")
+    check("grade mid clean", sim.grade(216, 40, 50, 80, 46) == "勉强稳住")
+    check("grade low", sim.grade(215, 40, 50, 80, 45) == "根基不稳")
+    check("grade shortboard", sim.grade(262, 0, 70, 100, 92) == "勉强稳住")
+
+    # ---- v2.10 行动随回合变化（复制第 1 关 v2.8）----
+    # 分章（第 1 章 T1-14 冻结，章名与边界）
+    check("chapter 1", sim.chapter_name(1) == "桑顿事件与蒙特雷之前")
+    check("chapter 1 end", sim.chapter_name(14) == "桑顿事件与蒙特雷之前")
+    check("chapter 2 start", sim.chapter_name(15) == "蒙特雷至布埃纳维斯塔")
+    check("chapter 2 end", sim.chapter_name(31) == "蒙特雷至布埃纳维斯塔")
+    check("chapter 3 start", sim.chapter_name(32) == "韦拉克鲁斯登陆至首都决战前")
+    check("chapter 3 end", sim.chapter_name(50) == "韦拉克鲁斯登陆至首都决战前")
+    check("chapter 4 start", sim.chapter_name(51) == "墨西哥城决战与条约")
+    check("chapter 4 end", sim.chapter_name(65) == "墨西哥城决战与条约")
+
+    # 新行动雨季留守：只在 T45-50 出现，严格弱于山地巡逻
+    check("rainy hold locked T44", not sim.action_unlocked("rainy_hold", 44))
+    check("rainy hold open T45", sim.action_unlocked("rainy_hold", 45))
+    check("rainy hold open T50", sim.action_unlocked("rainy_hold", 50))
+    check("rainy hold locked T51", not sim.action_unlocked("rainy_hold", 51))
+    check("rainy hold weaker than patrol",
+          sim.effective_fx("rainy_hold", 47) == (-3, 1, 2, 0)
+          and sim.effective_fx("patrol", 40) == (-3, 2, 3, 0))
+    g = fresh(20)
+    g.turn = 44
+    try:
+        g.play_turn({"internal": "tax", "military": "rainy_hold",
+                     "diplo": "europe"})
+        check("rainy hold locked raises T44", False)
+    except ValueError:
+        check("rainy hold locked raises T44", True)
+
+    # 上锁窗口：山地巡逻 T45-50 消失，窗口外恢复；每列不少于 3 个可选
+    check("patrol open T44", sim.action_unlocked("patrol", 44))
+    check("patrol locked T45", not sim.action_unlocked("patrol", 45))
+    check("patrol locked T50", not sim.action_unlocked("patrol", 50))
+    check("patrol open T51", sim.action_unlocked("patrol", 51))
+    check("military options T47 >= 3",
+          len([a for a in sim.ACTIONS["military"]
+               if sim.action_unlocked(a["id"], 47)]) >= 3)
+    g = fresh(21)
+    g.turn = 47
+    try:
+        g.play_turn({"internal": "tax", "military": "patrol",
+                     "diplo": "europe"})
+        check("patrol locked raises T47", False)
+    except ValueError:
+        check("patrol locked raises T47", True)
+    # 锁期内雨季留守可正常打出（计入行动次数）
+    g = fresh(22)
+    g.turn = 47
+    g.play_turn({"internal": "tax", "military": "rainy_hold",
+                 "diplo": "europe"})
+    check("rainy hold plays T47", g.action_counts["rainy_hold"] == 1)
+
+    # 赈济削弱 T15-31：民心 +7 -> +6（巡逻削弱已砍，见 sim.py 注）
+    check("relief fx T14", sim.effective_fx("relief", 14) == (-6, 7, 0, 0))
+    check("relief fx T15", sim.effective_fx("relief", 15) == (-6, 6, 0, 0))
+    check("relief fx T31", sim.effective_fx("relief", 31) == (-6, 6, 0, 0))
+    check("relief fx T32", sim.effective_fx("relief", 32) == (-6, 7, 0, 0))
+    check("relief renamed T20",
+          sim.action_display_name("relief", 20) == "缺粮的赈济")
+    check("relief name restored T40",
+          sim.action_display_name("relief", 40) == "赈济难民")
+
+    # 教会削弱 T32-50：民心 +3 -> +2，外交 +2 不动
+    check("church fx T31", sim.effective_fx("church", 31) == (-2, 3, 0, 2))
+    check("church fx T32", sim.effective_fx("church", 32) == (-2, 2, 0, 2))
+    check("church fx T50", sim.effective_fx("church", 50) == (-2, 2, 0, 2))
+    check("church fx T51", sim.effective_fx("church", 51) == (-2, 3, 0, 2))
+    check("church renamed T40",
+          sim.action_display_name("church", 40) == "政教风波后的争取")
+    check("church name restored T20",
+          sim.action_display_name("church", 20) == "争取教会与地方实力派")
+
+    # 操练削弱 T51-65：军事 +4 -> +3（含 T51，行动结算在决战事件之前）
+    check("drill fx T50", sim.effective_fx("drill", 50) == (-3, 0, 4, 0))
+    check("drill fx T51", sim.effective_fx("drill", 51) == (-3, 0, 3, 0))
+    check("drill fx T65", sim.effective_fx("drill", 65) == (-3, 0, 3, 0))
+    check("drill renamed T60",
+          sim.action_display_name("drill", 60) == "残军操练")
+    check("drill name restored T40",
+          sim.action_display_name("drill", 40) == "操练新军")
+
+    # 白银 T32 减半仍在（effective_fx 收口后的回归）
+    check("silver fx T31", sim.effective_fx("silver_trade", 31) == (6, 0, 0, -1))
+    check("silver fx T32", sim.effective_fx("silver_trade", 32) == (3, 0, 0, -1))
+    # 巡逻未被削弱（改名与数值都不动）
+    check("patrol fx unweakened T20",
+          sim.effective_fx("patrol", 20) == (-3, 2, 3, 0))
+    check("patrol name unchanged T20",
+          sim.action_display_name("patrol", 20) == "山地巡逻与护送")
+
+    # 互斥路线四项检查（警告第 1 条）
+    # (a) 防线能停在 3：加固 1 次到 3，隐藏牌仍可达成
+    g = fresh(30)
+    g.cards["guerrilla"] = True
+    g.trap_prep = 3
+    g.capital = 2
+    g.turn = 40
+    g.play_turn({"internal": "tax", "military": "fortify_capital",
+                 "diplo": "europe"})
+    check("fortress stops at 3", g.capital == 3)
+    check("trap still ready at capital 3", g.card_ready("city_trap"))
+    # (b) 防线能堆到 4+：再加固 1 次到 4
+    g.play_turn({"internal": "tax", "military": "fortify_capital",
+                 "diplo": "europe"})
+    check("fortress reaches 4", g.capital == 4)
+    # (c) 修到 4+ 仍封死隐藏牌
+    check("trap blocked at capital 4", not g.card_ready("city_trap"))
+    # (d) T51 三档判定与军事门槛不动：惨胜档（防线 2 + 军事 80 = 96）
+    g = fresh(31)
+    g.turn = 51
+    g.army = 80
+    g.capital = 2
+    check("capital held costly", g.event() == "capital_held_costly"
+          and g.alive and g.capital == 1)
+    # (d) 陷阱分支优先于防线分支，但军事 <20 仍陷落
+    g = fresh(32)
+    g.cards["guerrilla"] = True
+    g.trap_prep = 3
+    g.capital = 3
+    g.turn = 51
+    g.play_card("city_trap")
+    g.army = 15
+    check("trap needs army 20", g.event() == "capital_fall"
+          and not g.alive)
 
     # 整局冒烟
     ok = True

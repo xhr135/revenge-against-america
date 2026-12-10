@@ -69,6 +69,7 @@ military: [
 {id:"drill", name:"操练新军", fx:[-3,0,4,0]},
 {id:"fortify_capital", name:"加固墨西哥城外防线", fx:[-6,1,2,0], note:"首都防线 +1（上限 5）"},
 {id:"patrol", name:"山地巡逻与护送", fx:[-3,2,3,0]},
+{id:"rainy_hold", name:"雨季留守", fx:[-3,1,2,0], note:"仅 T45-50 雨季，山路断绝时留守"},
 {id:"raid_supply", name:"袭扰美军补给线", fx:[3,-1,2,-2], note:"25% 被伏击军事 −5"},
 {id:"trap_prep", name:"巷战布防与藏粮", fx:[-5,0,1,0], note:"无即时回报。若美军真敢进墨西哥城，街道本身可以是武器……"}
 ],
@@ -93,6 +94,53 @@ var ACTION_BY_ID = {}, ACTION_CATEGORY = {};
 Object.keys(ACTIONS).forEach(function (cat) {
 ACTIONS[cat].forEach(function (a) { ACTION_BY_ID[a.id] = a; ACTION_CATEGORY[a.id] = cat;});
 });
+
+/* ===== 回合变化 v2.10（与 simulator/level5/sim.py 同一套数值） =====
+   分章：Ch1 T1-14 桑顿事件与蒙特雷之前（冻结）；Ch2 T15-31 蒙特雷至
+   布埃纳维斯塔；Ch3 T32-50 韦拉克鲁斯登陆至首都决战前；
+   Ch4 T51-65 墨西哥城决战与条约。
+   新行动 1（雨季留守 T45-50，弱于山地巡逻）；锁定窗口 1（山地巡逻
+   T45-50，1847 年雨季山路断绝）；效果削弱 3（赈济 T15-31 民心 +7
+   -> +6；教会 T32-50 民心 +3 -> +2；操练 T51-65 军事 +4 -> +3）；
+   改名 3；无衰减。巡逻民心削弱已砍（见 sim.py 注）。 */
+var CHAPTERS = [
+[1, 14, "桑顿事件与蒙特雷之前"],
+[15, 31, "蒙特雷至布埃纳维斯塔"],
+[32, 50, "韦拉克鲁斯登陆至首都决战前"],
+[51, 65, "墨西哥城决战与条约"]
+];
+function chapterName(turn) {
+for (var i = 0; i < CHAPTERS.length; i++) {
+if (turn >= CHAPTERS[i][0] && turn <= CHAPTERS[i][1]) return CHAPTERS[i][2];
+}
+return "";
+}
+var RAINY_HOLD_START = 45, RAINY_HOLD_END = 50;
+var PATROL_LOCK_START = 45, PATROL_LOCK_END = 50;
+var RELIEF_WEAK_START = 15, RELIEF_WEAK_END = 31;
+var CHURCH_WEAK_START = 32, CHURCH_WEAK_END = 50;
+var DRILL_WEAK_START = 51, DRILL_WEAK_END = 65;
+/* 评级线（v2.10）：束搜索无短板最优 309 下取整 262/216，与 sim.py 相同。 */
+var RATING_SOLID = 262, RATING_STEADY = 216;
+function actionUnlocked(s, aid) {
+if (aid === "patrol") return !(s.turn >= PATROL_LOCK_START && s.turn <= PATROL_LOCK_END);
+if (aid === "rainy_hold") return s.turn >= RAINY_HOLD_START && s.turn <= RAINY_HOLD_END;
+return true;
+}
+function actionDisplayName(s, aid) {
+if (aid === "relief" && s.turn >= RELIEF_WEAK_START && s.turn <= RELIEF_WEAK_END) return "缺粮的赈济";
+if (aid === "church" && s.turn >= CHURCH_WEAK_START && s.turn <= CHURCH_WEAK_END) return "政教风波后的争取";
+if (aid === "drill" && s.turn >= DRILL_WEAK_START && s.turn <= DRILL_WEAK_END) return "残军操练";
+return ACTION_BY_ID[aid].name;
+}
+function effectiveFx(s, aid) {
+var fx = ACTION_BY_ID[aid].fx.slice();
+if (aid === "silver_trade" && s.turn >= 32) fx[0] = 3;
+else if (aid === "relief" && s.turn >= RELIEF_WEAK_START && s.turn <= RELIEF_WEAK_END) fx[1] = 6;
+else if (aid === "church" && s.turn >= CHURCH_WEAK_START && s.turn <= CHURCH_WEAK_END) fx[1] = 2;
+else if (aid === "drill" && s.turn >= DRILL_WEAK_START && s.turn <= DRILL_WEAK_END) fx[2] = 3;
+return fx;
+}
 
 function turnDate(turn) {
 var d = new Date(Date.UTC(1846, 3, 25));
@@ -137,7 +185,7 @@ s.army = Math.min(100, s.army); s.diplo = Math.min(100, s.diplo);
 function totalScore(s) { return s.money + s.people + s.army + s.diplo;}
 function gradeOf(s) {
 var total = totalScore(s), g;
-if (total >= 234) g = 2; else if (total >= 193) g = 1; else g = 0;
+if (total >= RATING_SOLID) g = 2; else if (total >= RATING_STEADY) g = 1; else g = 0;
 if (s.money < 1 || s.people < 20 || s.army < 20 || s.diplo < 20) g = Math.max(0, g - 1);
 return ["根基不稳", "勉强稳住", "根基已固"][g];
 }
@@ -280,8 +328,8 @@ rng = rng || Math.random;
 ["internal", "military", "diplo"].forEach(function (cat) {
 var aid = picks[cat];
 if (ACTION_CATEGORY[aid]!== cat) throw new Error("turn " + s.turn + ": " + aid + " is not a " + cat + " action");
-var fx = ACTION_BY_ID[aid].fx.slice();
-if (aid === "silver_trade" && s.turn >= 32) fx[0] = 3;
+var fx = effectiveFx(s, aid);
+if (!actionUnlocked(s, aid)) throw new Error("action locked: " + aid + " @ T" + s.turn);
 apply(s, fx);
 if (aid === "mobilize_north") s.mobilizedNorth = true;
 else if (aid === "mobilize_central") s.mobilizedCentral = true;
@@ -394,7 +442,7 @@ html += '<div class="panel end"><h2>战败：第 ' + s.deathTurn + " 回合</h2>
 } else if (s.phase === "epilogue") {
 html += '<div class="meta">主线通关：活到瓜达卢佩-伊达尔戈条约，墨西哥城没陷落。合计 '
 + totalScore(s) + " 分，评级"
-+ "（评级线 234 / 193，短板只降一档）</div>";
++ "（评级线 " + RATING_SOLID + " / " + RATING_STEADY + "，短板只降一档）</div>";
 if (s.epilogueStep === 0) {
 html += '<div class="panel"><h2>复仇尾声 T66：俘获斯科特远征军</h2>'
 + "<p>这是通关后的复仇尾声（T66–T69，在条约之后），一次决断，不做第二段完整战役。"
@@ -421,6 +469,7 @@ html += "</div>";
 }
 } else {
 html += '<div class="meta">第 ' + s.turn + " / " + NUM_TURNS + " 回合 · " + dateStr(s.turn)
++ " · " + chapterName(s.turn)
 + " · 首都防线 " + s.capital + "/5 · 巷战布防 " + s.trapPrep + " 次"
 + " · 联络欧洲 " + s.europeContacts + " 次"
 + (s.rescueUsed? " · 绝境求生已用": " · 绝境求生可用一次")
@@ -436,9 +485,10 @@ Object.keys(ACTIONS).forEach(function (cat) {
 html += '<div class="panel"><h2>' + CAT_NAMES[cat] + "（选 1）</h2>"
 + '<div class="actions">';
 ACTIONS[cat].forEach(function (a) {
+if (!actionUnlocked(s, a.id)) return;
 html += '<button data-cat="' + cat + '" data-action="' + a.id + '"'
 + (picks[cat] === a.id? ' class="selected"': "") + ">"
-+ esc(a.name) + '<span class="fx">' + fxText(a.fx)
++ esc(actionDisplayName(s, a.id)) + '<span class="fx">' + fxText(effectiveFx(s, a.id))
 + (a.note? "<br>" + esc(a.note): "") + "</span></button>";
 });
 html += "</div></div>";
@@ -512,6 +562,9 @@ if (typeof module!== "undefined" && module.exports) {
 module.exports = {
 freshState: freshState, playTurn: playTurn, playCard: playCard,
 cardReady: cardReady, gradeOf: gradeOf, epilogue: epilogue,
+actionUnlocked: actionUnlocked, actionDisplayName: actionDisplayName,
+effectiveFx: effectiveFx, chapterName: chapterName, CHAPTERS: CHAPTERS,
+RATING_SOLID: RATING_SOLID, RATING_STEADY: RATING_STEADY,
 ACTIONS: ACTIONS, NUM_TURNS: NUM_TURNS, totalScore: totalScore
 };
 }
