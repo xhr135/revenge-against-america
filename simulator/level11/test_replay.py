@@ -159,12 +159,132 @@ def main():
     check("epilogue empty", g.epilogue("escape") == ("空手而归", 0))
     check("epilogue consolidate", g.epilogue("consolidate") == ("全身而退", 0))
 
-    # 评级线 311/256（最优 366 的 85%/70%），短板只降一档
-    check("grade hi", sim.grade(311, 50, 50, 90, 44) == "根基已固")
-    check("grade mid", sim.grade(256, 50, 50, 90, 3) == "根基不稳")
-    check("grade mid clean", sim.grade(256, 40, 50, 80, 23) == "勉强稳住")
+    # 评级线（束搜索最优的 85%/70%，补丁 1 定；见 §行动随回合变化），短板只降一档
+    # [GRADE_LINES] 由束搜索后更新
+    check("grade hi", sim.grade(338, 50, 50, 90, 44) == "根基已固")
+    check("grade hi-1", sim.grade(337, 50, 50, 90, 44) == "勉强稳住")
+    check("grade lo", sim.grade(278, 40, 50, 80, 23) == "勉强稳住")
+    check("grade lo-1", sim.grade(277, 40, 50, 80, 23) == "根基不稳")
+    check("grade mid shortfall", sim.grade(300, 50, 50, 90, 3) == "根基不稳")
     check("grade low", sim.grade(255, 40, 50, 80, 22) == "根基不稳")
     check("grade shortboard", sim.grade(350, 0, 70, 100, 90) == "勉强稳住")
+
+
+    # ---- 行动随回合变化（复制第 1 关 v2.8 结构）----
+    st = {"money": 50, "people": 60, "army": 30, "diplo": 30, "defense": 2}
+    # 新增行动 1：运河区民兵夜训（军事，T30–49，军事 <70）
+    check("night_drill in T30", sim.action_unlocked("night_drill", 30, st))
+    check("night_drill in T49", sim.action_unlocked("night_drill", 49, st))
+    check("night_drill out T29", not sim.action_unlocked("night_drill", 29, st))
+    check("night_drill out T50", not sim.action_unlocked("night_drill", 50, st))
+    st_hi = dict(st, army=80)
+    check("night_drill locked army>=70",
+          not sim.action_unlocked("night_drill", 40, st_hi))
+    check("night_drill strictly weaker than disperse",
+          sim.effective_fx("night_drill", 40) == (-4, 1, 2, 0)
+          and sim.effective_fx("disperse", 40) == (-4, 1, 3, 0))
+    # 新增行动 2：向不结盟运动申诉（外交，T65–76，外交 <90）
+    check("nonaligned in T65", sim.action_unlocked("nonaligned", 65, st))
+    check("nonaligned in T76", sim.action_unlocked("nonaligned", 76, st))
+    check("nonaligned out T64", not sim.action_unlocked("nonaligned", 64, st))
+    st_hi_d = dict(st, diplo=95)
+    check("nonaligned locked diplo>=90",
+          not sim.action_unlocked("nonaligned", 70, st_hi_d))
+    check("nonaligned strictly weaker than europe",
+          sim.effective_fx("nonaligned", 70) == (-2, 2, 0, 1)
+          and sim.effective_fx("europe", 70) == (-2, 3, 0, 2))
+    # 上锁窗口：操练国防军 T74–76 上锁（最后通牒后全面封锁），3 回合
+    check("drill locked T74", not sim.action_unlocked("drill", 74, st))
+    check("drill locked T76", not sim.action_unlocked("drill", 76, st))
+    check("drill free T73", sim.action_unlocked("drill", 73, st))
+    g = fresh(20)
+    g.turn = 75
+    try:
+        g.play_turn({"internal": "tax", "military": "drill",
+                     "diplo": "europe"})
+        check("locked drill raises", False)
+    except ValueError:
+        check("locked drill raises", True)
+    g = fresh(21)
+    g.turn = 20
+    try:
+        g.play_turn({"internal": "tax", "military": "night_drill",
+                     "diplo": "europe"})
+        check("night_drill out of window raises", False)
+    except ValueError:
+        check("night_drill out of window raises", True)
+    # 每列每回合至少留 3 个可选行动（上锁不锁掉整列）
+    ok_cols = True
+    for t in range(1, 77):
+        for cat, ids in sim.available_actions(t, st).items():
+            if len(ids) < 3:
+                ok_cols = False
+    check(">=3 available per column every turn", ok_cols)
+    ok_cols_hi = True
+    for t in range(1, 77):
+        for cat, ids in sim.available_actions(
+                t, {"money": 50, "people": 60, "army": 99, "diplo": 99,
+                    "defense": 2}).items():
+            if len(ids) < 3:
+                ok_cols_hi = False
+    check(">=3 available per column (army/diplo 99)", ok_cols_hi)
+    # 牌前置行动永不上锁（T72–T73 之间也不锁）
+    ok_cards = True
+    for t in range(1, 77):
+        for aid in ("mobilize", "contact_latin", "retreat"):
+            if not sim.action_unlocked(aid, t, st):
+                ok_cards = False
+    check("card-prereq actions never locked", ok_cards)
+    # 效果变化 1：赈济 T30–49 民心 +7→+6（只改一个数字）
+    check("relief fx T30", sim.effective_fx("relief", 30) == (-6, 6, 0, 0))
+    check("relief fx T49", sim.effective_fx("relief", 49) == (-6, 6, 0, 0))
+    check("relief fx T29", sim.effective_fx("relief", 29) == (-6, 7, 0, 0))
+    check("relief fx T50", sim.effective_fx("relief", 50) == (-6, 7, 0, 0))
+    # 效果变化 2：巡逻运河区 T50–64 军事 +3→+2
+    check("patrol fx T50", sim.effective_fx("patrol", 50) == (-3, 2, 2, 0))
+    check("patrol fx T64", sim.effective_fx("patrol", 64) == (-3, 2, 2, 0))
+    check("patrol fx T49", sim.effective_fx("patrol", 49) == (-3, 2, 3, 0))
+    check("patrol fx T65", sim.effective_fx("patrol", 65) == (-3, 2, 3, 0))
+    # 效果变化 3：化整为零部署 T65–76 军事 +3→+2
+    check("disperse fx T65", sim.effective_fx("disperse", 65) == (-4, 1, 2, 0))
+    check("disperse fx T76", sim.effective_fx("disperse", 76) == (-4, 1, 2, 0))
+    check("disperse fx T64", sim.effective_fx("disperse", 64) == (-4, 1, 3, 0))
+    # 改名：名改了数值一定也变了，窗口外恢复原名
+    check("rename relief T30",
+          sim.action_display_name("relief", 30) == "制裁下的赈济")
+    check("rename relief T29",
+          sim.action_display_name("relief", 29) == "赈济贫民与分发粮食")
+    check("rename patrol T50",
+          sim.action_display_name("patrol", 50) == "增兵下的运河巡逻")
+    check("rename patrol T65",
+          sim.action_display_name("patrol", 65) == "巡逻运河区")
+    check("rename disperse T65",
+          sim.action_display_name("disperse", 65) == "政变后的化整为零部署")
+    check("rename disperse T64",
+          sim.action_display_name("disperse", 64) == "化整为零部署")
+    # 第 1 章冻结：T1–17 没有任何回合变化生效
+    frozen = True
+    for t in range(1, 18):
+        for aid in sim.ACTION_BY_ID:
+            if sim.effective_fx(aid, t) != sim.ACTION_BY_ID[aid]["fx"]:
+                frozen = False
+            if sim.action_display_name(aid, t) != sim.ACTION_BY_ID[aid]["name"]:
+                frozen = False
+            if aid in ("drill", "mobilize", "contact_latin", "retreat") \
+                    and not sim.action_unlocked(aid, t, st):
+                frozen = False
+        if sim.action_unlocked("night_drill", t, st) \
+                or sim.action_unlocked("nonaligned", t, st):
+            frozen = False
+    check("chapter 1 frozen T1-17", frozen)
+    # 窗口内实战：T75 军事行动不能选操练，但能选巡逻
+    g = fresh(22)
+    g.turn = 75
+    g.money, g.people, g.army, g.diplo = 60, 60, 40, 40
+    g.play_turn({"internal": "tax", "military": "patrol",
+                 "diplo": "europe"})
+    check("patrol T75 in game",
+          g.alive and g.action_counts["patrol"] == 1)
 
     # 整局冒烟
     ok = True
