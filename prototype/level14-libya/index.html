@@ -71,14 +71,16 @@ military: [
 {id:"fortify", name:"加固正面防线", fx:[-6,1,2,0], note:"正面防线 +1（上限 5）"},
 {id:"raid_supply", name:"袭扰叛军补给线", fx:[3,-1,2,-2], note:"25% 被伏击军事 −5"},
 {id:"ambush_prep", name:"巷战伏击准备", fx:[-5,0,1,0], note:"无即时回报。苏尔特的巷子里，有些路口适合提前布好……"},
-{id:"upgrade", name:"军事升级（装备）", fx:[-6,0,4,0], note:"装备：防空导弹→多管火箭炮→地下指挥所，每级战役有效军事 +2"}
+{id:"upgrade", name:"军事升级（装备）", fx:[-6,0,4,0], note:"装备：防空导弹→多管火箭炮→地下指挥所，每级战役有效军事 +2"},
+{id:"militia_guard", name:"部落民兵协防", fx:[-4,0,2,0], note:"T40–69，军事 <70 才出现。制裁时期部落武装协防地方"}
 ],
 diplo: [
 {id:"au_contact", name:"联络非盟国家", fx:[-3,0,1,3]},
 {id:"soviet", name:"争取俄罗斯军援", fx:[-3,0,1,3]},
 {id:"negotiate", name:"与华盛顿交涉", fx:[2,-1,0,3], note:"20% 谈崩外交 −4"},
 {id:"un", name:"非洲舆论与媒体", fx:[-3,1,0,2]},
-{id:"intel", name:"情报网", fx:[-3,0,1,2]}
+{id:"intel", name:"情报网", fx:[-3,0,1,2]},
+{id:"un_appeal", name:"向联合国申诉北约空袭", fx:[-3,1,0,1], note:"T85–102，外交 <90 才出现。2011 年 8–10 月向联合国申诉北约空袭"}
 ]
 };
 var CAT_NAMES = {internal:"内政", military:"军事", diplo:"外交"};
@@ -94,6 +96,66 @@ var ACTION_BY_ID = {}, ACTION_CATEGORY = {};
 Object.keys(ACTIONS).forEach(function (cat) {
 ACTIONS[cat].forEach(function (a) { ACTION_BY_ID[a.id] = a; ACTION_CATEGORY[a.id] = cat; });
 });
+
+/* ===== 行动随回合变化（与 simulator/level14/sim.py 同一套数值，修订版：
+   第 1 章 T1–19 冻结；新增行动 2 个、上锁窗口 1 个、效果变化 1 个
+   （石油出口）、改名 1 个；整训恢复军事 +4、交涉恢复外交 +3；
+   不做腐烂规则；三张牌、尾声、开局、消耗一字不动。
+   基线自带的石油出口 T77 减半与热季民心 −1 不算新变化） ===== */
+var MILITIA_WINDOW = [40, 69];
+var UN_APPEAL_WINDOW = [85, 102];
+var DRILL_LOCK_WINDOW = [80, 84];
+/* 效果变化：[窗口起, 窗口止, fx 下标, 差额]，只记差额 */
+var EFFECT_DELTAS = {
+industry: [77, 102, 3, -1]
+};
+var RENAME_WINDOWS = {
+industry: [77, 102, "内战后的石油出口"]
+};
+function actionUnlocked(actionId, turn, s) {
+if (actionId === "militia_guard") {
+if (turn < MILITIA_WINDOW[0] || turn > MILITIA_WINDOW[1]) return false;
+if (s && s.army >= 70) return false;
+return true;
+}
+if (actionId === "un_appeal") {
+if (turn < UN_APPEAL_WINDOW[0] || turn > UN_APPEAL_WINDOW[1]) return false;
+if (s && s.diplo >= 90) return false;
+return true;
+}
+if (actionId === "drill") {
+if (turn >= DRILL_LOCK_WINDOW[0] && turn <= DRILL_LOCK_WINDOW[1]) return false;
+return true;
+}
+return true;
+}
+function actionDisplayName(actionId, turn) {
+var spec = RENAME_WINDOWS[actionId];
+if (spec && turn >= spec[0] && turn <= spec[1]) return spec[2];
+return ACTION_BY_ID[actionId].name;
+}
+function effectiveFx(actionId, turn, tech) {
+var fx = ACTION_BY_ID[actionId].fx.slice();
+if (actionId === "industry" && turn >= 77) fx[0] = 3;
+if (actionId === "upgrade" && tech != null && tech >= 3) fx = [-3,0,3,0];
+var spec = EFFECT_DELTAS[actionId];
+if (spec && turn >= spec[0] && turn <= spec[1]) fx[spec[2]] += spec[3];
+return fx;
+}
+function availableActions(turn, s) {
+var out = {};
+Object.keys(ACTIONS).forEach(function (cat) {
+out[cat] = ACTIONS[cat].filter(function (a) { return actionUnlocked(a.id, turn, s);}).map(function (a) { return a.id;});
+});
+return out;
+}
+function turnVaryingNote(turn) {
+if (turn >= 40 && turn <= 69) return "制裁与阿拉伯之春前夜：部落民兵协防可招募（军事 <70）。";
+if (turn >= 77 && turn <= 79) return "内战爆发：石油出口金钱只 +3、外交 −2（原 −1）。";
+if (turn >= 80 && turn <= 84) return "北约空袭：整训正规军暂停；石油出口外交 −2（原 −1）。";
+if (turn >= 85) return "北约空袭与调解期：向联合国申诉北约空袭可申诉（外交 <90）；石油出口外交 −2（原 −1）。";
+return "";
+}
 
 function turnDate(turn) {
 var d = new Date(Date.UTC(2009, 0, 15));
@@ -139,7 +201,7 @@ function totalScore(s) { return s.money + s.people + s.army + s.diplo; }
 function effectiveArmy(s) { return s.army + s.tech * 2; }
 function gradeOf(s) {
 var total = totalScore(s), g;
-if (total >= 240) g = 2; else if (total >= 197) g = 1; else g = 0;
+if (total >= 318) g = 2; else if (total >= 262) g = 1; else g = 0; /* [GRADE_LINES] */
 if (s.money < 1 || s.people < 20 || s.army < 20 || s.diplo < 20) g = Math.max(0, g - 1);
 return ["根基不稳", "勉强稳住", "根基已固"][g];
 }
@@ -262,12 +324,12 @@ else if (s.diplo < 0) die(s, "diplo_collapse");
 
 function playTurn(s, picks, choiceRefuse, rng) {
 rng = rng || Math.random;
+var turnStart = {money: s.money, people: s.people, army: s.army, diplo: s.diplo, front: s.front, tech: s.tech};
 ["internal", "military", "diplo"].forEach(function (cat) {
 var aid = picks[cat];
 if (ACTION_CATEGORY[aid] !== cat) throw new Error("turn " + s.turn + ": " + aid + " is not a " + cat + " action");
-var fx = ACTION_BY_ID[aid].fx.slice();
-if (aid === "industry" && s.turn >= 77) fx[0] = 3;
-if (aid === "upgrade" && s.tech >= 3) fx = [-3,0,3,0];
+if (!actionUnlocked(aid, s.turn, turnStart)) throw new Error("turn " + s.turn + ": " + aid + " is not unlocked");
+var fx = effectiveFx(aid, s.turn, s.tech);
 apply(s, fx);
 if (aid === "mobilize_north") s.mobilizedNorth = true;
 else if (aid === "mobilize_south") s.mobilizedSouth = true;
@@ -397,7 +459,7 @@ html += '<div class="panel end"><h2>战败：第 ' + s.deathTurn + " 回合</h2>
 } else if (s.phase === "epilogue") {
 html += '<div class="meta">主线通关：统治者没被捕、没被杀，活到 2011 年 10 月 23 日。合计 '
 + totalScore(s) + " 分，评级 " + gradeOf(s)
-+ "（评级线 240 / 197，短板只降一档）</div>";
++ "（评级线 318 / 262，短板只降一档）</div>"; /* [GRADE_LINES] */
 if (s.epilogueStep === 0) {
 html += '<div class="panel"><h2>复仇尾声 T103：反击班加西</h2>'
 + "<p>这是通关后的复仇尾声（T103–T106，在 2011 年 10 月 23 日之后），一次决断，不做第二段完整战役。"
@@ -428,7 +490,8 @@ html += '<div class="meta">第 ' + s.turn + " / " + NUM_TURNS + " 回合 · " + 
 + " · 科技 " + s.tech + "/3（有效军事 " + effectiveArmy(s) + "）"
 + " · 联络非盟国家 " + s.auContacts + " 次"
 + (s.rescueUsed ? " · 绝境求生已用" : " · 绝境求生可用一次")
-+ "<br>每回合内政 + 军事 + 外交各选 1 个。战争消耗：" + fxText(upkeep(s.turn)) + "。</div>";
++ "<br>每回合内政 + 军事 + 外交各选 1 个。战争消耗：" + fxText(upkeep(s.turn)) + "。"
++ (turnVaryingNote(s.turn) ? "<br>" + esc(turnVaryingNote(s.turn)) : "") + "</div>";
 if (s.turn === 3) {
 html += '<div class="panel choice"><h2>美国的提议</h2>'
 + "<p>美方提出：停火撤军、接受投降和约。</p>"
@@ -441,13 +504,14 @@ Object.keys(ACTIONS).forEach(function (cat) {
 html += '<div class="panel"><h2>' + CAT_NAMES[cat] + "（选 1）</h2>"
 + '<div class="actions">';
 ACTIONS[cat].forEach(function (a) {
-var name = a.name;
+if (!actionUnlocked(a.id, s.turn, s)) return;
+var name = actionDisplayName(a.id, s.turn);
 if (a.id === "upgrade") {
 name = s.tech < 3 ? "军事升级：" + TECH_NAMES[s.tech] : "军事升级（科技已满级）";
 }
 html += '<button data-cat="' + cat + '" data-action="' + a.id + '"'
 + (picks[cat] === a.id ? ' class="selected"' : "") + ">"
-+ esc(name) + '<span class="fx">' + fxText(a.fx)
++ esc(name) + '<span class="fx">' + fxText(effectiveFx(a.id, s.turn, s.tech))
 + (a.note ? "<br>" + esc(a.note) : "") + "</span></button>";
 });
 html += "</div></div>";
@@ -522,7 +586,9 @@ module.exports = {
 freshState: freshState, playTurn: playTurn, playCard: playCard,
 cardReady: cardReady, gradeOf: gradeOf, epilogue: epilogue,
 ACTIONS: ACTIONS, NUM_TURNS: NUM_TURNS, totalScore: totalScore,
-effectiveArmy: effectiveArmy
+effectiveArmy: effectiveArmy,
+actionUnlocked: actionUnlocked, actionDisplayName: actionDisplayName,
+effectiveFx: effectiveFx, availableActions: availableActions
 };
 }
 </script>
