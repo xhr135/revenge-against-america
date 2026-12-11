@@ -60,6 +60,7 @@ ACTIONS = {
         {"id": "disperse",    "name": "化整为零部署",       "fx": (-4, 1, 3, 0)},
         {"id": "patrol",      "name": "巡逻山区通道",       "fx": (-3, 2, 3, 0)},
         {"id": "ambush",      "name": "布设山地伏击",       "fx": (-3, 0, 1, 0)},
+        {"id": "night_drill", "name": "山区民兵夜训",       "fx": (-4, 1, 2, 0)},
     ],
     "diplo": [
         {"id": "contact_tribes", "name": "联络部落长老",    "fx": (-3, 0, 1, 3)},
@@ -67,10 +68,122 @@ ACTIONS = {
         {"id": "negotiate",   "name": "与美方试探谈判",     "fx": (2, -1, 0, 3)},
         {"id": "neighbors",   "name": "联络邻国与巴基斯坦", "fx": (-2, 3, 0, 2)},
         {"id": "intel",       "name": "情报网与假情报",     "fx": (-3, 0, 1, 2)},
+        {"id": "jirga_appeal", "name": "向支尔格大会申诉",  "fx": (-2, 2, 0, 1)},
     ],
 }
 ACTION_BY_ID = {a["id"]: a for cat in ACTIONS.values() for a in cat}
 ACTION_CATEGORY = {a["id"]: cat for cat, acts in ACTIONS.items() for a in acts}
+
+
+# ---------------------------------------------------------------- 行动随回合变化
+# （复制第 1 关 v2.8 的结构：一个回合窗口常量块 + 三个函数
+# action_unlocked / action_display_name / effective_fx。
+# 第 1 章 T1–19 冻结，一字不动；尾声 T110–T113 不动；三张牌的前置、
+# 窗口、代价、效果一字不动；开局四项、战争消耗、行动基础成本、
+# 绝境求生规则一字不动。本节只改：新增行动 2 个、上锁窗口 1 个、
+# 效果变化 3 个（每个窗口只改一个数字，只记差额）、改名 3 个。
+# 不做腐烂规则：防线是本关唯一的 0–5 子进度，但它只在 T71 之前
+# 决定隐藏牌能否打出（防线 ≤3），T71 之后不再决定任何结算；
+# 入侵后的腐烂没有结算意义，入侵前的腐烂会直接冲淡“死守喀布尔
+# vs 留山地退路”的互斥选择，所以不做。）
+#
+# 分章（设计稿史实锚点）：1章 T1–19 冻结；2章 T20–35；3章 T36–54；
+# 4章 T55–64；5章 T65–79；6章 T80–109。每章 ≥8 回合。
+CHAPTERS = [
+    (1, 1, 19, "巩固政权与大旱之前"),
+    (2, 20, 35, "北方联盟反攻与联合国制裁"),
+    (3, 36, 54, "制裁与巴米扬"),
+    (4, 55, 64, "前线拉锯与九一一"),
+    (5, 65, 79, "入侵与托拉博拉"),
+    (6, 80, 109, "蟒蛇行动与收尾"),
+]
+
+# 第一层：新增行动（各带回合窗口 + 状态门槛）。
+# night_drill「山区民兵夜训」（军事，T36–54，军事 <70 才出现）：
+#   史实：制裁与巴米扬时期，部落民兵夜间操练躲避侦察。
+#   严格弱于「化整为零部署」（同为 −4 金/+1 民心，军事 +2 而不是 +3）。
+# jirga_appeal「向支尔格大会申诉」（外交，T80–109，外交 <90 才出现）：
+#   史实：蟒蛇行动后向支尔格大会与邻国使节申诉清剿误伤。
+#   严格弱于「联络邻国与巴基斯坦」（同为 −2 金，民心 +2 而不是 +3，
+#   外交 +1 而不是 +2）。
+NIGHT_DRILL_WINDOW = (36, 54)
+JIRGA_APPEAL_WINDOW = (80, 109)
+
+# 第一层：上锁窗口（只 1 个，5 回合）。
+# drill「操练部队」在 T73–77 上锁：过渡政府成立后整编，
+# 常规操练暂停；T78 之后恢复。T55–T71 之间不锁任何牌前置行动；
+# 军事列每回合至少留 4 个可选（加固/化整为零/巡逻/布设伏击）。
+DRILL_LOCK_WINDOW = (73, 77)
+
+# 第二层：效果变化（每个行动每个窗口只改一个数字，只记差额）。
+# (窗口起, 窗口止, fx 下标, 差额)；fx 顺序：金钱/民心/军事/外交。
+# disperse：T65–79 军事 +3→+2（差额 −1）：入侵后美军空中打击，
+#   游击部署点暴露。
+# patrol：T80–109 军事 +3→+2（差额 −1）：蟒蛇行动后美军清剿，
+#   山区巡逻受压。
+# relief：T36–54 民心 +7→+6（差额 −1）：制裁下粮食短缺，赈济线收紧。
+# 注意：三个变化都不动金钱、不动外交 upkeep，不锁牌前置行动。
+EFFECT_DELTAS = {
+    "disperse": (65, 79, 2, -1),
+    "patrol": (80, 109, 2, -1),
+    "relief": (36, 54, 1, -1),
+}
+
+# 第三层：改名（名改了，数值一定也变了；窗口之外恢复原名）。
+# 每个窗口 ≤2 个，全关累计 3 个。
+RENAME_WINDOWS = {
+    "disperse": (65, 79, "化整为零躲避空袭"),
+    "patrol": (80, 109, "清剿期的山区巡逻"),
+    "relief": (36, 54, "制裁下的赈济"),
+}
+
+
+def action_unlocked(action_id, turn, state=None):
+    """该行动在该回合是否可选。state 为可选的状态快照
+    （dict，含 money/people/army/diplo/defense 等键；不传则只按回合判断）。
+    上锁的行动直接从列表消失，不能选、不能当兜底。"""
+    if action_id == "night_drill":
+        if not (NIGHT_DRILL_WINDOW[0] <= turn <= NIGHT_DRILL_WINDOW[1]):
+            return False
+        if state is not None and state.get("army", 0) >= 70:
+            return False
+        return True
+    if action_id == "jirga_appeal":
+        if not (JIRGA_APPEAL_WINDOW[0] <= turn <= JIRGA_APPEAL_WINDOW[1]):
+            return False
+        if state is not None and state.get("diplo", 0) >= 90:
+            return False
+        return True
+    if action_id == "drill":
+        if DRILL_LOCK_WINDOW[0] <= turn <= DRILL_LOCK_WINDOW[1]:
+            return False
+        return True
+    return True
+
+
+def action_display_name(action_id, turn):
+    """该回合显示的行动名（窗口之外恢复原名；只改显示名，不改 id）。"""
+    spec = RENAME_WINDOWS.get(action_id)
+    if spec is not None and spec[0] <= turn <= spec[1]:
+        return spec[2]
+    return ACTION_BY_ID[action_id]["name"]
+
+
+def effective_fx(action_id, turn):
+    """返回该行动在该回合的 fx（基础 fx 的副本，只改一个数字）。
+    窗口外恢复原值。"""
+    fx = list(ACTION_BY_ID[action_id]["fx"])
+    spec = EFFECT_DELTAS.get(action_id)
+    if spec is not None and spec[0] <= turn <= spec[1]:
+        fx[spec[2]] += spec[3]
+    return tuple(fx)
+
+
+def available_actions(turn, state=None):
+    """每列当前回合可选的行动 id 列表（已扣掉上锁/未解锁的）。"""
+    return {cat: [a["id"] for a in acts
+                  if action_unlocked(a["id"], turn, state)]
+            for cat, acts in ACTIONS.items()}
 
 # 随机冲击（每回合掷一次）：(概率上限, id, fx)
 SHOCKS = [
@@ -361,12 +474,17 @@ class Game:
     def play_turn(self, picks, choice_refuse=True):
         """picks: {'internal': id, 'military': id, 'diplo': id}"""
         assert self.alive and self.turn <= NUM_TURNS
+        # 回合窗口按回合开始时的状态判定（与 choose_actions / beam 一致）。
+        turn_start = self.state()
         for cat in ("internal", "military", "diplo"):
             aid = picks[cat]
             if ACTION_CATEGORY.get(aid) != cat:
                 raise ValueError(f"turn {self.turn}: {aid} is not a {cat} action")
+            if not action_unlocked(aid, self.turn, turn_start):
+                raise ValueError(
+                    f"turn {self.turn}: {aid} is not unlocked")
             self.action_counts[aid] += 1
-            fx = list(ACTION_BY_ID[aid]["fx"])
+            fx = list(effective_fx(aid, self.turn))
             self.apply(tuple(fx))
             if aid == "fortify":
                 self.defense = min(DEFENSE_MAX, self.defense + 1)
@@ -444,9 +562,9 @@ class Game:
         return (grade, score)
 
 
-def grade(total, money, people, army, diplo, lines=(287, 237)):
-    """评级线按系列方法定：低噪声近最优最高合计 338 的 85%/70%
-    = 287/237（四舍五入）。短板只降一档。"""
+def grade(total, money, people, army, diplo, lines=(339, 279)):
+    """评级线按系列方法定：补丁 1，束搜索最优 399 的 85%/70%
+    向下取整 = 339/279。短板只降一档。"""
     hi, lo = lines
     if total >= hi:
         g = 2
@@ -488,7 +606,9 @@ def choose_actions(game, persona, rng):
     for cat, acts in ACTIONS.items():
         best, best_score = None, None
         for a in acts:
-            fx = list(a["fx"])
+            if not action_unlocked(a["id"], game.turn, game.state()):
+                continue
+            fx = list(effective_fx(a["id"], game.turn))
             score = sum(weights[i] * fx[i] for i in range(4))
             # 战略加成：牌链、防线、山地伏击
             if cfg["cards"] and game.turn <= 71:
@@ -509,6 +629,8 @@ def choose_actions(game, persona, rng):
             score += rng.gauss(0, cfg["noise"])
             if best_score is None or score > best_score:
                 best, best_score = a["id"], score
+        if best is None:
+            raise ValueError(f"turn {game.turn}: no unlocked {cat} action")
         picks[cat] = best
     return picks
 
@@ -518,8 +640,9 @@ def run_game(strategy, seed):
     game = Game(rng)
     while game.alive and game.turn <= NUM_TURNS:
         if strategy == "random":
-            picks = {cat: rng.choice(acts)["id"]
-                     for cat, acts in ACTIONS.items()}
+            avail = available_actions(game.turn, game.state())
+            picks = {cat: rng.choice(avail[cat])
+                     for cat in ("internal", "military", "diplo")}
             for card in ("retreat", "tribal", "tora_bora"):
                 if game.card_ready(card) and rng.random() < 0.5:
                     game.play_card(card)
@@ -556,8 +679,10 @@ def summarize(strategy, games, seed0):
     survivors = [r for r in results if r["survived"]]
     deaths = [r for r in results if not r["survived"]]
     surv_actions = Counter()
+    surv_action_counts = Counter()
     for r in survivors:
         surv_actions.update(r["actions"].keys())
+        surv_action_counts.update(r["actions"])
     summary = {
         "strategy": strategy, "games": games,
         "survived": len(survivors),
@@ -574,6 +699,7 @@ def summarize(strategy, games, seed0):
             for c in ("retreat", "tribal", "tora_bora")},
         "actions_in_survivors": sorted(surv_actions.keys()),
         "action_count_in_survivors": len(surv_actions),
+        "survivor_action_counts": dict(sorted(surv_action_counts.items())),
         "survivor_total_mean": (round(statistics.mean(
             [r["total"] for r in survivors]), 1) if survivors else None),
         "survivor_total_max": (max(r["total"] for r in survivors)
