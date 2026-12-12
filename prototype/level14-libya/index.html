@@ -189,7 +189,7 @@ captured: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["2009 年 1 月 15 日：重生与准备期。金钱 55，但民心 45、外交 15——提前布局，统治者活到 2011 年 10 月 23 日。"]
+log: ["2009 年 1 月 15 日：风波尚在两年之后。手里金钱 55，民心 45、外交 15，得趁早布局，撑到 2011 年 10 月 23 日。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3]; }
@@ -221,7 +221,7 @@ function playCard(s, card) {
 if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "tripoli") { apply(s, [0,8,8,0]); s.log.unshift("打出「坚守的黎波里」：军事上升、民心 +8、军事 +8。此后每 4 回合可能有新民兵加入。"); }
-if (card === "au") { apply(s, [-18,0,20,2]); s.log.unshift("打出「非盟调解」：买给养金钱 −18，军事 +20、外交 +2，北约空袭受限。代价是依赖外援——每 6 回合维护支出金钱 −2、军事 +2。"); }
+if (card === "au") { apply(s, [-18,0,20,2]); s.log.unshift("打出「非盟调解」：买给养金钱 −18，军事 +20、外交 +2，北约空袭受限。代价是装备依赖外援，每 6 回合维护支出金钱 −2、军事 +2。"); }
 if (card === "sirte") { apply(s, [0,5,5,0]); s.log.unshift("打出隐藏牌「苏尔特陷阱」：巷战伏击与给养就位，民心 +5、军事 +5。进城那天，巷子会变成陷阱。"); }
 clamp(s);
 return true;
