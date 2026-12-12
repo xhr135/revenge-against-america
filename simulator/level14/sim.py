@@ -22,7 +22,15 @@
 - 不拿牌存活 0% 接受，牌链是入场券（任务书已定）。
 - 尾声 T103-T106「反击班加西」：一次决断，军事定反击规模，
   外交定能否保住成果，尾声分不计入主线评级。
-- 评级线按系列方法：低噪声近最优最高合计的 85%/70%（见 balance-report）。
+- 评级线按补丁 1：改后束搜索最优（zero 模式，宽 5,000/10,000 两次取较高者）
+  的 85%/70% 下取整（见 balance-report）；合入版低噪声最优 282 对应的
+  240/197 只作历史对照。
+- 行动随回合变化（复制第 1 关 v2.8，第二批；2026-12-11 修订版）：
+  新增行动 2 个、上锁窗口 1 个、效果变化 1 个（石油出口）、改名 1 个，
+  不做腐烂规则；第 1 章 T1–19 冻结；尾声不动。原拟的整训 T85–102
+  军事 +4→+3 与交涉 T70–84 外交 +3→+2 两条弱化已按 Jordan 决定
+  一起撤掉（整训恢复 +4、交涉恢复 +3，对应改名一并删除），其余保留。
+  详见本文件「回合窗口」一节与 DESIGN-level14-libya.md §行动随回合变化。
 
 用法：
     python3 sim.py --strategy balanced --games 3000 --seed 0
@@ -59,6 +67,7 @@ ACTIONS = {
         {"id": "raid_supply", "name": "袭扰叛军补给线",   "fx": (3, -1, 2, -2)},
         {"id": "ambush_prep", "name": "巷战伏击准备",   "fx": (-5, 0, 1, 0)},
         {"id": "upgrade",     "name": "军事升级（装备）", "fx": (-6, 0, 4, 0)},
+        {"id": "militia_guard", "name": "部落民兵协防", "fx": (-4, 0, 2, 0)},
     ],
     "diplo": [
         {"id": "au_contact",     "name": "联络非盟国家",         "fx": (-3, 0, 1, 3)},
@@ -66,10 +75,115 @@ ACTIONS = {
         {"id": "negotiate",  "name": "与华盛顿交涉",     "fx": (2, -1, 0, 3)},
         {"id": "un",         "name": "非洲舆论与媒体",     "fx": (-3, 1, 0, 2)},
         {"id": "intel",      "name": "情报网",           "fx": (-3, 0, 1, 2)},
+        {"id": "un_appeal",  "name": "向联合国申诉北约空袭", "fx": (-3, 1, 0, 1)},
     ],
 }
 ACTION_BY_ID = {a["id"]: a for cat in ACTIONS.values() for a in cat}
 ACTION_CATEGORY = {a["id"]: cat for cat, acts in ACTIONS.items() for a in acts}
+
+# ---------------------------------------------------------------- 回合窗口
+# 复制第 1 关 v2.8「行动随回合变化」：分章 1 章 T1–19 冻结、2 章 T20–39、
+# 3 章 T40–69、4 章 T70–84、5 章 T85–102；尾声 T103–T106 不动。
+# 第一层：新增行动 2 个（不同章节，严格弱于现有行动）。
+# militia_guard「部落民兵协防」（军事，T40–69，军事 <70 才出现）：
+#   史实：制裁时期卡扎菲依赖部落武装维持地方治安，部落民兵协防地方。
+#   fx (−4, 0, +2, 0)，严格弱于「整训正规军」(−3, 0, +4, 0)
+#   （多花 1 金、军事少 +2）。
+# un_appeal「向联合国申诉北约空袭」（外交，T85–102，外交 <90 才出现）：
+#   史实：2011 年 8–10 月利比亚向联合国申诉北约空袭造成平民伤亡。
+#   fx (−3, +1, 0, +1)，严格弱于「非洲舆论与媒体」(−3, +1, 0, +2)
+#   （同为 −3 金/+1 民心，外交少 +1）。
+MILITIA_WINDOW = (40, 69)
+UN_APPEAL_WINDOW = (85, 102)
+
+# 第一层：上锁窗口（只 1 个，5 回合）。
+# drill「整训正规军」在 T80–84 上锁：北约空袭头 5 回合不得大规模集结整训。
+# 不锁任何一张牌前置所需的行动（两个动员、联络非盟国家、巷战伏击准备均不在此列）；
+# 军事列每回合至少留 4 个可选。
+DRILL_LOCK_WINDOW = (80, 84)
+
+# 第二层：效果变化（每个行动每个窗口只改一个数字，只记差额，全做弱）。
+# (窗口起, 窗口止, fx 下标, 差额)；fx 顺序：金钱/民心/军事/外交。
+# industry：T77–102 外交 −1→−2（差额 −1）：内战爆发后石油买家要求政治让步，
+#   出口的外交代价上升。
+# 修订记录（2026-12-11）：初版另有 drill T85–102 军事 +4→+3 与
+# negotiate T70–84 外交 +3→+2 两条弱化。补充分析（75,000 局消融）表明
+# 两条一起把外交终局从基线 54–65 拉到 41–52、尾声「大仇得报」从
+# 基线 48 局压到 3 局（交涉约占外交跌幅三分之二，整训削弱把军事 ≥75
+# 的池子从 69 压到 19）；Jordan 已定两条一起撤——整训恢复军事 +4、
+# 交涉恢复外交 +3，其余改动保留。本文件只保留 industry 一条。
+# 注意：效果变化不动金钱、不动民心（民心是本关 binding 约束，死亡约六成），
+# 不动外交 upkeep，不碰防线/装备/尾声；基线自带的石油出口 T77 减半与热季民心 −1
+# 不算新变化、不许改。
+# 探针结论（500 局/打法，同种子对照基线 31.4%）：原拟的 raid_supply
+# T77–102 军事 +2→+1 单条就把存活压到 18.2%（袭扰是高频行动，军事是
+# 本关战役门槛的 binding 资源），按任务书直接砍掉。
+EFFECT_DELTAS = {
+    "industry": (77, 102, 3, -1),
+}
+
+# 第三层：改名（名改了，数值一定也变了；窗口之外恢复原名）。
+# 每个窗口 1 个，全关累计 1 个（整训/交涉的改名随其效果变化一并撤掉：
+# 数值恢复后改名不能留）。
+RENAME_WINDOWS = {
+    "industry": (77, 102, "内战后的石油出口"),
+}
+
+# 第四层：腐烂规则不做。正面防线只在 T101 之前决定隐藏牌（≤3），腐烂防线会
+# 同时帮隐藏牌、杀死守路线；与第 9 关同理，本关不做。
+
+
+def action_unlocked(action_id, turn, state=None):
+    """该行动在该回合是否可选。state 为可选的状态快照
+    （dict，含 money/people/army/diplo/front/tech 等键；不传则只按回合判断）。
+    上锁的行动直接从列表消失，不能选、不能当兜底。"""
+    if action_id == "militia_guard":
+        if not (MILITIA_WINDOW[0] <= turn <= MILITIA_WINDOW[1]):
+            return False
+        if state is not None and state.get("army", 0) >= 70:
+            return False
+        return True
+    if action_id == "un_appeal":
+        if not (UN_APPEAL_WINDOW[0] <= turn <= UN_APPEAL_WINDOW[1]):
+            return False
+        if state is not None and state.get("diplo", 0) >= 90:
+            return False
+        return True
+    if action_id == "drill":
+        if DRILL_LOCK_WINDOW[0] <= turn <= DRILL_LOCK_WINDOW[1]:
+            return False
+        return True
+    return True
+
+
+def action_display_name(action_id, turn):
+    """该回合显示的行动名（窗口之外恢复原名；只改显示名，不改 id）。"""
+    spec = RENAME_WINDOWS.get(action_id)
+    if spec is not None and spec[0] <= turn <= spec[1]:
+        return spec[2]
+    return ACTION_BY_ID[action_id]["name"]
+
+
+def effective_fx(action_id, turn, tech=None):
+    """返回该行动在该回合的 fx（基础 fx 的副本，只改一个数字）。
+    窗口外恢复原值。基线自带的石油出口 T77 减半（+6→+3）与满级后
+    军事升级变整训（−3, 0, +3, 0）也在此统一处理。"""
+    fx = list(ACTION_BY_ID[action_id]["fx"])
+    if action_id == "industry" and turn >= 77:
+        fx[0] = 3
+    if action_id == "upgrade" and tech is not None and tech >= TECH_MAX:
+        fx = [-3, 0, 3, 0]
+    spec = EFFECT_DELTAS.get(action_id)
+    if spec is not None and spec[0] <= turn <= spec[1]:
+        fx[spec[2]] += spec[3]
+    return tuple(fx)
+
+
+def available_actions(turn, state=None):
+    """每列当前回合可选的行动 id 列表（已扣掉上锁/未解锁的）。"""
+    return {cat: [a["id"] for a in acts
+                  if action_unlocked(a["id"], turn, state)]
+            for cat, acts in ACTIONS.items()}
 
 SHOCKS = [
     (0.15, "supply_shortage", (-5, 0, 0, 0)),
@@ -317,17 +431,17 @@ class Game:
     # ------------------------------------------------------------ 回合
     def play_turn(self, picks, choice_refuse=True):
         assert self.alive and self.turn <= NUM_TURNS
+        # 回合窗口按回合开始时的状态判定（与 choose_actions / beam 一致）。
+        turn_start = self.state()
         for cat in ("internal", "military", "diplo"):
             aid = picks[cat]
             if ACTION_CATEGORY.get(aid) != cat:
                 raise ValueError(f"turn {self.turn}: {aid} is not a {cat} action")
+            if not action_unlocked(aid, self.turn, turn_start):
+                raise ValueError(
+                    f"turn {self.turn}: {aid} is not unlocked")
             self.action_counts[aid] += 1
-            fx = list(ACTION_BY_ID[aid]["fx"])
-            # 滚雷轰炸后（T4 起）工业收益下降
-            if aid == "industry" and self.turn >= 77:
-                fx[0] = 3
-            if aid == "upgrade" and self.tech >= TECH_MAX:
-                fx = [-3, 0, 3, 0]
+            fx = list(effective_fx(aid, self.turn, self.tech))
             self.apply(tuple(fx))
             if aid == "mobilize_north":
                 self.mobilized_north = True
@@ -395,9 +509,12 @@ class Game:
         return (grade, score)
 
 
-def grade(total, money, people, army, diplo, lines=(240, 197)):
-    """评级线按系列方法定：低噪声近最优最高合计的 85%/70%。
-    lines 在平衡验证后填入。短板只降一档。"""
+def grade(total, money, people, army, diplo, lines=(318, 262)):
+    """评级线按补丁 1 定：修订版改后束搜索最优 375（zero 模式，宽 5,000
+    最优 374、宽 10,000 最优 375，两次取较高者）的 85%/70% 下取整：
+    ⌊0.85×375⌋=318、⌊0.70×375⌋=262。初版线 317/261（最优 374）与
+    合入版旧线 240/197（低噪声最优 282 的四舍五入）只作历史对照。
+    短板只降一档。"""
     hi, lo = lines
     if total >= hi:
         g = 2
@@ -438,18 +555,14 @@ def choose_actions(game, persona, rng):
     for cat, acts in ACTIONS.items():
         best, best_score = None, None
         for a in acts:
-            fx = list(a["fx"])
-            if a["id"] == "industry" and game.turn >= 77:
-                fx[0] = 3
-            if a["id"] == "upgrade" and game.tech >= TECH_MAX:
-                fx = [-3, 0, 3, 0]
+            if not action_unlocked(a["id"], game.turn, game.state()):
+                continue
+            fx = list(effective_fx(a["id"], game.turn, game.tech))
             score = sum(weights[i] * fx[i] for i in range(4))
             if cfg["cards"] and game.turn <= 20:
                 if a["id"] == "mobilize_north" and not game.mobilized_north:
                     score += 16
                 if a["id"] == "mobilize_south" and not game.mobilized_south:
-                    score += 16
-                if a["id"] == "arab" and game.arab_contacts < 2:
                     score += 16
             if cfg["cards"] and not game.cards["au"] and game.people < 60:
                 if a["id"] == "relief":
@@ -476,6 +589,8 @@ def choose_actions(game, persona, rng):
             score += rng.gauss(0, cfg["noise"])
             if best_score is None or score > best_score:
                 best, best_score = a["id"], score
+        if best is None:
+            raise ValueError(f"turn {game.turn}: no unlocked {cat} action")
         picks[cat] = best
     return picks
 
@@ -485,7 +600,8 @@ def run_game(strategy, seed):
     game = Game(rng)
     while game.alive and game.turn <= NUM_TURNS:
         if strategy == "random":
-            picks = {cat: rng.choice(acts)["id"]
+            avail = available_actions(game.turn, game.state())
+            picks = {cat: rng.choice(avail[cat])
                      for cat, acts in ACTIONS.items()}
             for card in ("tripoli", "au", "sirte"):
                 if game.card_ready(card) and rng.random() < 0.5:
@@ -526,6 +642,9 @@ def summarize(strategy, games, seed0):
     surv_actions = Counter()
     for r in survivors:
         surv_actions.update(r["actions"].keys())
+    surv_action_counts = Counter()
+    for r in survivors:
+        surv_action_counts.update(r["actions"])
     summary = {
         "strategy": strategy, "games": games,
         "survived": len(survivors),
@@ -542,6 +661,7 @@ def summarize(strategy, games, seed0):
             for c in ("tripoli", "au", "sirte")},
         "actions_in_survivors": sorted(surv_actions.keys()),
         "action_count_in_survivors": len(surv_actions),
+        "survivor_action_counts": dict(surv_action_counts),
         "survivor_total_mean": (round(statistics.mean(
             [r["total"] for r in survivors]), 1) if survivors else None),
         "survivor_total_max": (max(r["total"] for r in survivors)
@@ -559,7 +679,7 @@ def summarize(strategy, games, seed0):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="第 10 关越南模拟器")
+    ap = argparse.ArgumentParser(description="第 14 关利比亚模拟器")
     ap.add_argument("--strategy", default="balanced",
                     choices=list(PERSONAS) + ["random"])
     ap.add_argument("--all", action="store_true", help="跑全部打法")
