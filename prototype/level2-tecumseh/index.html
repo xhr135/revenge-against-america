@@ -345,16 +345,16 @@
 
         <div class="card overlay-card">
           <h2>前世</h2>
-          <p class="lead">上一世，你是肖尼首领特库姆塞。1811 年，先知镇被烧；1812 年，你帮英国人拿下底特律，却没分到一杯羹；1813 年 10 月 5 日，英军主将临阵脱逃，丢下你们独自面对哈里森的大军——你在泰晤士河边战死，联盟随之崩散。那种被盟友抛弃、眼睁睁看着一切散掉的绝望，你到死都记得。</p>
-          <p class="lead">再睁眼，你回到了 1811 年 10 月。这一次，你还是特库姆塞，肖尼人的首领，正在先知镇外招募盟友。没有神兵天降，没有金手指——只有几千个散在各地的部落、一本快见底的账，和两年时间。</p>
-          <p><b>赢法只有一个：活下去。</b>熬到 1814 年，联盟不散、你还活着，就算改了命。全程 73 回合（1811 年 10 月—1813 年 10 月）：提佩卡诺、美国人的收买、宣战、底特律、泰晤士河——再加一段攻占底特律的复仇尾声。</p>
+          <p class="lead">上一世，你是肖尼首领特库姆塞。1811 年先知镇被烧，1812 年你帮英国人拿下底特律却没分到好处；1813 年 10 月 5 日，英军主将临阵脱逃，丢下你们独自面对哈里森的大军，你战死在泰晤士河边，联盟就此瓦解。</p>
+          <p class="lead">再睁眼，你回到了 1811 年 10 月，仍是肖尼首领特库姆塞，正在先知镇外奔走联络。手里没有凭空变出来的援军，只有散在各地的几千战士、一本快见底的账，和两年时间。</p>
+          <p><b>赢法只有一个：活下去。</b>熬到 1814 年，联盟不散、你还活着，就算改了命。全程 73 回合（1811 年 10 月—1813 年 10 月）：提佩卡诺、美国人的收买、宣战、底特律、泰晤士河，再加一段攻占底特律的复仇尾声。</p>
           <div class="open-stats">
             <div class="os"><b>30</b><span>金钱 · 没国库，靠毛皮贸易换枪</span></div>
             <div class="os"><b>55</b><span>民心 · 先知运动吸了几千人，但内部有分歧</span></div>
             <div class="os"><b>30</b><span>军队 · 先知镇 500–700 人，对面 1,000 人还越来越多</span></div>
             <div class="os"><b>35</b><span>外交 · 英国给点枪但没正式结盟</span></div>
           </div>
-          <p class="muted">每回合 10 天，3 个行动点：内政、军事、外交各 1 个，不能全堆在一处。卡牌单独结算，不占行动点。白人商人每回合卖酒，民心 −3、军队 −1——什么都不做，一样会输；内政「禁酒」能挡一回合，隐藏的禁酒令能一直挡。军队或外交达到 100 会显示「已满」，对应加军队/外交的行动不可再选；若某一类行动全部因此不可选，可点其中其他收益最大的一个，已满项的收益不生效、只生效其他项。结算时若有溢出，溢出部分转为民心 +1（每个溢出行动 +1），不浪费。毛皮贸易收益随战争递减：T1—24 卖 7 金，T25—48 卖 4 金，T49 起只剩 2 金。</p>
+          <p class="muted">每回合 10 天，3 个行动点：内政、军事、外交各 1 个，不能全堆在一处。卡牌单独结算，不占行动点。白人商人每回合卖酒，民心 −3、军队 −1，什么都不做，一样会输；内政「禁酒」能挡一回合，隐藏的禁酒令能一直挡。军队或外交达到 100 会显示「已满」，对应加军队/外交的行动不可再选；若某一类行动全部因此不可选，可点其中其他收益最大的一个，已满项的收益不生效、只生效其他项。结算时若有溢出，溢出部分转为民心 +1（每个溢出行动 +1），不浪费。毛皮贸易收益随战争递减：T1—24 卖 7 金，T25—48 卖 4 金，T49 起只剩 2 金。</p>
           <button class="big-btn" id="startBtn" type="button">点燃议事火堆 · 开始第 1 回合</button>
           <button class="ghost-btn" id="tipsOnBtnIntro" type="button" hidden>重新开启新手提示</button>
         </div>
@@ -417,7 +417,7 @@
                   <span class="ap-slot" id="slot-diplo">外交 ○</span>
                 </div>
               </div>
-              <p class="muted" style="margin:6px 0 0">每类必须选 1 个、只能选 1 个。括号里是这一手的真实代价——先看账，再落子。</p>
+              <p class="muted" style="margin:6px 0 0">每类必须选 1 个、只能选 1 个。括号里是这一手的真实代价：先看账，再落子。</p>
               <p class="submit-note">提交前可改选：点选只是选中，点「结束回合」才提交，提交前点另一个按钮可改选。</p>
               <div id="actionsBox"></div>
               <div class="rules-note">
@@ -425,8 +425,8 @@
                 <ul>
                   <li><b>威士忌：</b>白人商人每回合自动扣民心 −3、军队 −1。内政「禁酒」（金钱 −4、民心 +3）能挡一回合；隐藏卡「禁酒令」打出后每回合民心 +3、军队稳定，维持费金钱 −5，不再占内政行动。</li>
                   <li><b>毛皮贸易随战争递减：</b>第 1—24 回合 +7 金，第 25—48 回合 +4 金，第 49 回合起 +2 金。钱越往后越难挣，趁早把联盟立起来。</li>
-                  <li><b>巡逻村寨：</b>军事行动里唯一一个又加军队又加民心的（金钱 −4、军队 +3、民心 +2）——民心告急时，军事就点它。</li>
-                  <li><b>试探美国议价：</b>每次金钱 −2、外交 +2、民心 −2；另有 <b>20% 谈崩概率</b>——谈崩时外交 +0、民心 −2，金钱照扣。想稳步攒外交，联络部落（金钱 −3、外交 +4、民心 +2）更划算。</li>
+                  <li><b>巡逻村寨：</b>军事行动里唯一一个又加军队又加民心的（金钱 −4、军队 +3、民心 +2），民心告急时，军事就点它。</li>
+                  <li><b>试探美国议价：</b>每次金钱 −2、外交 +2、民心 −2；另有 <b>20% 谈崩概率</b>，谈崩时外交 +0、民心 −2，金钱照扣。想稳步攒外交，联络部落（金钱 −3、外交 +4、民心 +2）更划算。</li>
                   <li><b>溢出转化：</b>军队或外交达到 100 显示「已满」，对应加军队/外交的行动按钮变灰不可点；若某一类行动全部变灰，可点其中其他收益最大的一个，已满项的收益不生效、只生效其他项。行动结算时若军队/外交溢出 100，溢出部分转为 <b>民心 +1</b>（每个溢出行动 +1），不再白白浪费。</li>
                   <li><b>联盟崩散线：</b>联盟立起来之后，民心 ≤15 当场崩散（军队 −10、民心 −5，再也立不回来）。民心 20 以下就要拉警报。</li>
                   <li><b>泰晤士河：</b>第 73 回合决战，军队 ≥55 活下来；有联盟在则 ≥45 活下来。活下来付出军队 −5、民心 −3；活不下来直接战死，绝境求生救不了。第 73 回合禁用绝境求生。</li>
@@ -436,7 +436,7 @@
 
             <div class="card">
               <h2>关键卡牌</h2>
-              <p class="muted" style="margin-top:0">卡牌不占行动点，凑齐前置即可打出。先联络部落、立起联盟——英国火枪要先有联盟，禁酒令是隐藏牌，要联盟加先知支持才现身。美国人的收买在第 12 回合，拒绝它，联盟的路才通。</p>
+              <p class="muted" style="margin-top:0">卡牌不占行动点，凑齐前置即可打出。先联络部落、立起联盟，英国火枪要先有联盟，禁酒令是隐藏牌，要联盟加先知支持才现身。美国人的收买在第 12 回合，拒绝它，联盟的路才通。</p>
               <div class="tray" id="cardTray"></div>
             </div>
 
@@ -453,7 +453,7 @@
             <h2 id="rescueTitle">绝境求生 · 一局一次</h2>
             <div id="rescueBody"></div>
             <button class="big-btn" id="rescueBtn" type="button">力挽狂澜（用掉本局唯一一次机会）</button>
-            <p class="muted" style="margin-top:8px">一局只有一次。用完就没有了。挽回救的是活下去，不是评级——金钱 0 在结算时仍算短板，要降一档。</p>
+            <p class="muted" style="margin-top:8px">一局只有一次。用完就没有了。挽回只保底活下去，不保评级；金钱 0 在结算时仍算短板，照样降一档。</p>
             <button class="link-btn" id="rescueGiveUp" type="button">接受命运，就此落幕</button>
           </div>
         </div>
@@ -486,7 +486,7 @@
           <p id="endDetail" style="margin:0"></p>
           <div class="next-chapter">
             <b>尾声预告 · 攻占底特律（T74—T77）</b><br />
-            泰晤士河活下来了，底特律就在眼前。军队定缴多少枪炮补给，外交定留不留得住——尾声分不计入主线评级，尾声没有绝境求生。
+            泰晤士河活下来了，底特律就在眼前。军队定缴多少枪炮补给，外交定留不留得住，尾声分不计入主线评级，尾声没有绝境求生。
           </div>
           <button class="big-btn" id="epiStartBtn" type="button">进入尾声 · 攻占底特律（第 74 回合）</button>
           <button class="big-btn" id="endRestartBtn" type="button">再打一局 · 换一种活法</button>
@@ -501,7 +501,7 @@
           <div class="veil"><div class="inner">
             <span class="tag">复仇尾声 · 攻占底特律</span>
             <h1>泰晤士河之后，底特律就在眼前</h1>
-            <p>1813 年 10 月 · 泰晤士河你活下来了——这是前世没有过的机会。</p>
+            <p>1813 年 10 月 · 泰晤士河你活下来了，这是前世没有过的机会。</p>
           </div></div>
         </div>
         <div class="card overlay-card">
@@ -544,17 +544,17 @@
 
   var ACTIONS = {
     internal: [
-      { id: "fur", name: "毛皮贸易", desc: "把毛皮卖给商人换钱换枪。战争越打，商路越断：T1—24 卖 7 金，T25—48 卖 4 金，T49 起只剩 2 金——按钮上的数字就是本回合的真实收益。", fx: { money: 7 } },
+      { id: "fur", name: "毛皮贸易", desc: "把毛皮卖给商人换钱换枪。战争越打，商路越断：T1—24 卖 7 金，T25—48 卖 4 金，T49 起只剩 2 金，按钮上的数字就是本回合的真实收益。", fx: { money: 7 } },
       { id: "ban", name: "禁酒", desc: "本回合禁酒：白人商人的威士忌进不了村子，民心 +3，军队也不掉了。代价是花 4 金维持，还占掉本回合的内政行动。禁酒令打出后，这项就锁了（用不着了）。", fx: { money: -4, people: 3 } },
       { id: "relief", name: "分粮赈济", desc: "开仓分粮，安抚各村老小。花钱买的是人心。", fx: { money: -5, people: 6 } },
       { id: "levy", name: "向部落征粮", desc: "向各部落摊派粮食充作军需。钱有了，人心要掉一点。", fx: { money: 5, people: -3 } },
       { id: "stock", name: "屯粮备战", desc: "趁商路还没断，把粮食和火药先囤进先知镇。", fx: { money: -4, army: 2, people: 2 } }
     ],
     military: [
-      { id: "ambush", name: "截击赫尔辎重", desc: "仅 T26—37：1812 年 8 月布朗斯敦与马古阿加两次截击赫尔的辎重队，缴获有限——比直接袭扰补给线差一截（金钱 +1、军队 +1、民心 −1）。", fx: { money: 1, army: 1, people: -1 } },
+      { id: "ambush", name: "截击赫尔辎重", desc: "仅 T26—37：1812 年 8 月布朗斯敦与马古阿加两次截击赫尔的辎重队，缴获有限，比直接袭扰补给线差一截（金钱 +1、军队 +1、民心 −1）。", fx: { money: 1, army: 1, people: -1 } },
       { id: "drill", name: "操练战士", desc: "整队操练，把猎手练成战士。", fx: { money: -5, army: 5 } },
       { id: "recruit", name: "招募战士", desc: "到各村招募青壮入伍。来得快，但新兵离家，村里要掉点人心。", fx: { money: -6, army: 6, people: -2 } },
-      { id: "patrol", name: "巡逻村寨", desc: "战士分队巡逻各村寨，防美军袭扰，也让村里人安心——这是唯一一个又加军队又加民心的军事行动。", fx: { money: -4, army: 3, people: 2 } },
+      { id: "patrol", name: "巡逻村寨", desc: "战士分队巡逻各村寨，防美军袭扰，也让村里人安心，这是唯一一个又加军队又加民心的军事行动。", fx: { money: -4, army: 3, people: 2 } },
       { id: "raid", name: "袭扰美军补给", desc: "小股骑兵袭扰美军的补给线，抢回给养。抢来的东西是钱，练出来的是兵，代价是村里有人骂你惹事。", fx: { money: 2, army: 2, people: -1 } },
       { id: "fortify", name: "加固先知镇", desc: "加固先知镇的栅栏与工事，防御 +1 格。第 4 回合提佩卡诺之战，防御 ≥3 格才能守住镇子。", fx: { money: -5, army: 2, defense: 1 } }
     ],
@@ -562,7 +562,7 @@
       { id: "tribe", name: "联络部落", desc: "派使者联络一个部落。已联络部落 +1（部落联盟牌要满 3 个），外交 +4，还回 2 民心。", fx: { money: -3, diplo: 4, people: 2 } },
       { id: "british", name: "联络加拿大英军", desc: "派人过河联络加拿大的英军。英国火枪牌要先有这条线。", fx: { money: -4, diplo: 5 } },
       { id: "prophet", name: "争取先知支持", desc: "请先知滕斯克瓦塔瓦出面讲话。禁酒令牌要先有他的支持。", fx: { money: -3, diplo: 3, people: 2 } },
-      { id: "probe", name: "试探美国议价", desc: "通过中间人放风声，探美国愿意出什么价买和平：每次花费金钱 2，外交 +2、民心 −2。另有 20% 概率谈崩——谈崩时外交 +0、民心 −2，金钱照扣。", fx: { money: -2, diplo: 2, people: -2 } }
+      { id: "probe", name: "试探美国议价", desc: "通过中间人放风声，探美国愿意出什么价买和平：每次花费金钱 2，外交 +2、民心 −2。另有 20% 概率谈崩，谈崩时外交 +0、民心 −2，金钱照扣。", fx: { money: -2, diplo: 2, people: -2 } }
     ]
   };
 
@@ -591,7 +591,7 @@
   ];
   var CYCLE_TEXT = [
     [ /* 第一章 T1–T25 · 先知镇，联络与等待 */
-      { title: "先知镇的日常", text: "<p>先知镇的炊烟照常升起。长老们在议事火堆边等你的消息——特库姆塞外出了，镇子由先知和你一起撑着。</p>" },
+      { title: "先知镇的日常", text: "<p>先知镇的炊烟照常升起。长老们在议事火堆边等你的消息，特库姆塞外出了，镇子由先知和你一起撑着。</p>" },
       { title: "威士忌又进了村子", text: "<p>白人商人的威士忌又进了村子，几个年轻人喝得东倒西歪。先知黑着脸：酒一喝上瘾，部落就散了。</p>" },
       { title: "毛皮商压价", text: "<p>毛皮商压价了：边境的紧张让东边的买主不敢出高价。猎人们骂骂咧咧，还是把皮子卖了。</p>" },
       { title: "猎获", text: "<p>猎人们带回一头鹿，村里分了肉。日子照常过。</p>" },
@@ -631,19 +631,19 @@
 
   /* 锚点事件（数值与 sim.py ANCHOR_EVENTS 一致） */
   var ANCHORS = {
-    26: { title: "美国对英国宣战", text: "<p>1812 年 6 月 18 日，美国对英国宣战。目标写在国会的文件里：吞并加拿大。边境的仗，从小打小闹变成了国与国之间的战争——你夹在中间，退无可退。</p>", fx: { diplo: -2, people: -1 } },
+    26: { title: "美国对英国宣战", text: "<p>1812 年 6 月 18 日，美国对英国宣战。目标写在国会的文件里：吞并加拿大。边境的仗，从小打小闹变成了国与国之间的战争，你夹在中间，退无可退。</p>", fx: { diplo: -2, people: -1 } },
     28: { title: "赫尔入侵加拿大", text: "<p>美军将领赫尔率军渡河入侵加拿大。英军与肖尼联军在边境与他周旋，战线拉长，村里的青壮又被抽走一批。</p>", fx: { army: -1, people: -1 } },
-    38: { title: "昆斯顿高地", text: "<p>1812 年 10 月 13 日，美军强渡尼亚加拉河进攻昆斯顿高地。英军与印第安联军在高地上把他们打了回去——英军主将布罗克战死，但阵地守住了。英国人第一次把你们当成了并肩作战的盟友。</p>", fx: { diplo: 2, army: -1 } },
+    38: { title: "昆斯顿高地", text: "<p>1812 年 10 月 13 日，美军强渡尼亚加拉河进攻昆斯顿高地。英军与印第安联军在高地上把他们打了回去，英军主将布罗克战死，但阵地守住了。英国人第一次把你们当成了并肩作战的盟友。</p>", fx: { diplo: 2, army: -1 } },
     57: { title: "约克被烧", text: "<p>1813 年 4 月 27 日，美军攻陷上加拿大首府约克，纵火烧城。防线一路后撤，补给线越拉越长。</p>", fx: { diplo: -2 } },
-    71: { title: "伊利湖失守", text: "<p>1813 年 9 月 10 日，伊利湖水战，英军舰队全军覆没。湖丢了，补给彻底断了，英军开始准备撤退——撤退的方向，是你的身后。</p>", fx: { army: -2, people: -2, diplo: -2 } }
+    71: { title: "伊利湖失守", text: "<p>1813 年 9 月 10 日，伊利湖水战，英军舰队全军覆没。湖丢了，补给彻底断了，英军开始准备撤退，撤退的方向，是你的身后。</p>", fx: { army: -2, people: -2, diplo: -2 } }
   };
   /* 特殊事件（数值由事件函数按 sim.py 结算，见 eventFx / lateFx） */
   var SPECIALS = {
-    4: { title: "提佩卡诺之战", dyn: "tippecanoe", text: "<p>1811 年 11 月 7 日拂晓，哈里森率约 1,000 美军突袭先知镇。镇里只有 500–700 名战士，特库姆塞外出招募盟友，不在场。先知下令反击——这一战的结果，看你这几回合把先知镇的防御修到了几格。</p>" },
+    4: { title: "提佩卡诺之战", dyn: "tippecanoe", text: "<p>1811 年 11 月 7 日拂晓，哈里森率约 1,000 美军突袭先知镇。镇里只有 500–700 名战士，特库姆塞外出招募盟友，不在场。先知下令反击，这一战的结果，看你这几回合把先知镇的防御修到了几格。</p>" },
     12: { title: "美国人的收买", dyn: "bribe", text: "<p>美国特使带来口信：只要你解散联盟、单独媾和，美国人愿意付一笔钱，还保证先知镇不受侵犯。先处理这件事，再做本回合决策。</p>" },
-    32: { title: "底特律前夜", dyn: "detroit_eve", text: "<p>1812 年 8 月，赫尔的美军龟缩在底特律，英军与肖尼联军兵临城下。这一仗打不打得动，看你的军队够不够硬——结算时军队 ≥45 顶得住，<45 会被压一头。</p>" },
-    58: { title: "梅格斯堡", dyn: "meigs", text: "<p>1813 年 5 月 1 日，美军围攻梅格斯堡。英军与肖尼联军驰援解围，但美军人数占优，阵地战打得异常吃力——结算时军队 ≥50 顶得住，<50 会被压一头。</p>" },
-    73: { title: "泰晤士河之战", dyn: "thames", text: "<p>1813 年 10 月 5 日，美军追上撤退中的英军与肖尼联军，在泰晤士河边决战。英军主将普罗克特临阵脱逃，丢下你们独自面对哈里森的大军。这一战，就是原本的结局——军队 ≥55 能活下来；有联盟在，≥45 也能活下来。活下来，就是改了命。</p>" }
+    32: { title: "底特律前夜", dyn: "detroit_eve", text: "<p>1812 年 8 月，赫尔的美军龟缩在底特律，英军与肖尼联军兵临城下。这一仗打不打得动，看你的军队够不够硬，结算时军队 ≥45 顶得住，<45 会被压一头。</p>" },
+    58: { title: "梅格斯堡", dyn: "meigs", text: "<p>1813 年 5 月 1 日，美军围攻梅格斯堡。英军与肖尼联军驰援解围，但美军人数占优，阵地战打得异常吃力，结算时军队 ≥50 顶得住，<50 会被压一头。</p>" },
+    73: { title: "泰晤士河之战", dyn: "thames", text: "<p>1813 年 10 月 5 日，美军追上撤退中的英军与肖尼联军，在泰晤士河边决战。英军主将普罗克特临阵脱逃，丢下你们独自面对哈里森的大军。这一战，就是原本的结局：军队 ≥55 能活下来；有联盟在，≥45 也能活下来。活下来，就是改了命。</p>" }
   };
   function getEvent(turn) {
     if (SPECIALS[turn]) return SPECIALS[turn];
@@ -911,12 +911,12 @@
     var s = S.stats;
     var parts = [];
     if (s.people <= 5) {
-      parts.push('<p><b>民心只剩 ' + s.people + " 点——再掉 " + s.people + " 点，民心就会降至 0、当场崩盘。</b>先知镇的火堆边已经有人在收拾行李。这一回合必须先保民心：分粮赈济，别再碰任何掉民心的行动。</p>");
+      parts.push('<p><b>民心只剩 ' + s.people + " 点：再掉 " + s.people + " 点，民心就会降至 0、当场崩盘。</b>先知镇的火堆边已经有人在收拾行李。这一回合必须先保民心：分粮赈济，别再碰任何掉民心的行动。</p>");
     } else if (s.people <= 10) {
-      parts.push("<p>民心只剩 <b>" + s.people + " 点——再掉 " + s.people + " 点，民心就会降至 0、直接崩盘。</b>白人卖酒每回合还要磨掉 2 点民心，任何再掉民心的行动都可能成为压垮骆驼的最后一根稻草。</p>");
+      parts.push("<p>民心只剩 <b>" + s.people + " 点：再掉 " + s.people + " 点，民心就会降至 0、直接崩盘。</b>白人卖酒每回合还要磨掉 2 点民心，再点任何掉民心的行动，城里随时可能直接崩盘。</p>");
     }
     if (s.money <= 5) {
-      parts.push("<p>金钱只剩 <b>" + s.money + " 点，国库告急——破产线是金钱跌破 0，也就是还要再掉 " + (s.money + 1) + " 点才会破产。</b>先想办法进账（毛皮贸易、向部落征粮），把钱袋子垫厚一点。</p>");
+      parts.push("<p>金钱只剩 <b>" + s.money + " 点，国库告急，破产线是金钱跌破 0，也就是还要再掉 " + (s.money + 1) + " 点才会破产。</b>先想办法进账（毛皮贸易、向部落征粮），把钱袋子垫厚一点。</p>");
     }
     if (S.alliance && s.people <= 20) {
       parts.push("<p>联盟告急：<b>民心 ≤15 时联盟会当场崩散</b>（军队 −10、民心 −5，且再也立不回来）。民心现在 " + s.people + " 点，离崩散线只剩 " + (s.people - 15) + " 点。</p>");
@@ -941,7 +941,7 @@
         if (hits2.length) {
           selHtml = '<p class="db-next"><b>崩盘危险：</b>按当前已选的三个行动打完本回合，' +
             hits2.map(function (h) { return h.name + "将" + h.line + "（预计 " + h.val + "）"; }).join("、") +
-            "——点「结束回合」就是失败。趁还没结算，换掉其中一手，先把这一项补回来。</p>";
+            "，点「结束回合」就是失败。趁还没结算，换掉其中一手，先把这一项补回来。</p>";
         }
       }
     }
@@ -957,7 +957,7 @@
       var hits = failHit(proj);
       if (hits.length) {
         var desc = hits.map(function (h) { return h.name + "将" + h.line + "（预计 " + h.val + "）"; }).join("、");
-        nextHtml = '<p class="db-next"><b>崩盘预告：</b>若下回合（' + fmtDate(nt) + "）不先补救，" + desc + "——还没等你落子，威士忌与局势就会把这一项打穿。下回合务必先选能补上这一项的行动。</p>";
+        nextHtml = '<p class="db-next"><b>崩盘预告：</b>若下回合（' + fmtDate(nt) + "）不先补救，" + desc + "，还没等你落子，威士忌与局势就会把这一项打穿。下回合务必先选能补上这一项的行动。</p>";
       }
     }
     if (!parts.length && !nextHtml && !selHtml) { box.innerHTML = ""; return; }
@@ -1016,15 +1016,15 @@
   function choicePanelBribe() {
     return '<div class="choice-panel"><div class="choice-title">选择事件 · 美国人的收买</div>' +
       "<p>美国特使带来口信：只要你解散联盟、单独媾和，美国人愿意付一笔钱，还保证先知镇不受侵犯。</p>" +
-      '<button type="button" class="choice-btn" id="bribeRefuse"><span class="on">A · 拒绝收买（推荐）</span><span class="od">民心 +2。部落联盟牌的路通了——联盟要 3 个部落、民心 ≥50、再加上这次拒绝。</span></button>' +
-      '<button type="button" class="choice-btn" id="bribeAccept"><span class="on">B · 接受收买</span><span class="od">金钱 +8、民心 −5。<b>代价写清：部落联盟牌永久打不出去</b>——没有联盟，就没有英国火枪和禁酒令，这一局只能靠自己硬熬。</span></button></div>';
+      '<button type="button" class="choice-btn" id="bribeRefuse"><span class="on">A · 拒绝收买（推荐）</span><span class="od">民心 +2。部落联盟牌的路通了，联盟要 3 个部落、民心 ≥50、再加上这次拒绝。</span></button>' +
+      '<button type="button" class="choice-btn" id="bribeAccept"><span class="on">B · 接受收买</span><span class="od">金钱 +8、民心 −5。<b>代价写清：部落联盟牌永久打不出去</b>，没有联盟，就没有英国火枪和禁酒令，这一局只能靠自己硬熬。</span></button></div>';
   }
   function bindChoice() {
     var r = $("bribeRefuse"), a = $("bribeAccept");
     if (r) r.addEventListener("click", function () {
       S.stats.people = clamp(S.stats.people + 2);
       S.bribeChoice = "refuse"; S.bribeDone = true;
-      pushLog('<span class="lt">第 12 回合 · 美国人的收买</span><br />拒绝收买：<span class="pos">民心 +2</span>——部落联盟的路通了。');
+      pushLog('<span class="lt">第 12 回合 · 美国人的收买</span><br />拒绝收买：<span class="pos">民心 +2</span>，部落联盟的路通了。');
       renderAll(null);
     });
     if (a) a.addEventListener("click", function () {
@@ -1081,7 +1081,7 @@
   }
   function eventNote(ev) {
     if (ev.dyn === "tippecanoe") {
-      return S.defense >= 3 ? "防御已到 3 格：先知镇守住了（军队 −3、民心 −2）。" : "防御不足 3 格：镇子被烧（军队 −6、民心 −6、防御 −1）——历史上，镇子确实被烧了，运动却活了下来。";
+      return S.defense >= 3 ? "防御已到 3 格：先知镇守住了（军队 −3、民心 −2）。" : "防御不足 3 格：镇子被烧（军队 −6、民心 −6、防御 −1），历史上，镇子确实被烧了，运动却活了下来。";
     }
     if (ev.dyn === "detroit_eve") {
       return S.stats.army >= 45 ? "军队 ≥45：底特律城下顶得住（民心 +3、军队 +1）。" : "军队 <45：底特律城下被压一头（军队 −2、民心 −2）。";
@@ -1091,7 +1091,7 @@
     }
     if (ev.dyn === "thames") {
       var ok = S.stats.army >= 55 || (S.alliance && S.stats.army >= 45);
-      return ok ? "军队够硬：这一战活下来了——但要付出代价（军队 −5、民心 −3）。" : "军队不够：泰晤士河边，就是原本的结局。";
+      return ok ? "军队够硬：这一战活下来了，但要付出代价（军队 −5、民心 −3）。" : "军队不够：泰晤士河边，就是原本的结局。";
     }
     return "";
   }
@@ -1110,13 +1110,13 @@
       html += '<div class="fx-line">' + (S.bribeChoice === "refuse" ? "你拒绝了收买：民心 +2，部落联盟的路通了。" : "你接受了收买：金钱 +8、民心 −5，部落联盟牌永久关闭。") + "</div>";
     }
     if (ev.dyn === "tippecanoe") {
-      html += '<div class="fx-line">本旬局势：按结算时先知镇防御——≥3 格守住（军队 −3、民心 −2）；&lt;3 格镇子被烧（军队 −6、民心 −6、防御 −1）。</div>';
+      html += '<div class="fx-line">本旬局势：按结算时先知镇防御，≥3 格守住（军队 −3、民心 −2）；&lt;3 格镇子被烧（军队 −6、民心 −6、防御 −1）。</div>';
     } else if (ev.dyn === "detroit_eve") {
-      html += '<div class="fx-line">本旬局势：按结算时军队——≥45 顶得住（民心 +3、军队 +1）；&lt;45 被压一头（军队 −2、民心 −2）。</div>';
+      html += '<div class="fx-line">本旬局势：按结算时军队，≥45 顶得住（民心 +3、军队 +1）；&lt;45 被压一头（军队 −2、民心 −2）。</div>';
     } else if (ev.dyn === "meigs") {
-      html += '<div class="fx-line">本旬局势：按结算时军队——≥50 顶得住（民心 +2、军队 +1）；&lt;50 被压一头（军队 −2、民心 −2）。</div>';
+      html += '<div class="fx-line">本旬局势：按结算时军队，≥50 顶得住（民心 +2、军队 +1）；&lt;50 被压一头（军队 −2、民心 −2）。</div>';
     } else if (ev.dyn === "thames") {
-      html += '<div class="fx-line">本旬局势：按结算时军队——≥55 活下来；有联盟在则 ≥45 活下来。活下来付出军队 −5、民心 −3；活不下来就是泰晤士河战死，直接失败，绝境求生救不了。</div>';
+      html += '<div class="fx-line">本旬局势：按结算时军队，≥55 活下来；有联盟在则 ≥45 活下来。活下来付出军队 −5、民心 −3；活不下来就是泰晤士河战死，直接失败，绝境求生救不了。</div>';
     } else if (plainFx(eventFxForTurn(S.turn))) {
       html += '<div class="fx-line">本旬局势：' + fxText(eventFxForTurn(S.turn)) + "</div>";
     }
@@ -1157,7 +1157,7 @@
     } else {
       var shorts = shortHit(proj);
       if (shorts.length) {
-        tag = '<span class="pv-short">⚠ 触发短板：' + shorts.map(function (h) { return h.name + " " + clamp(h.val) + " &lt;" + h.line; }).join("、") + "——结算时评级降一档</span>";
+        tag = '<span class="pv-short">⚠ 触发短板：' + shorts.map(function (h) { return h.name + " " + clamp(h.val) + " &lt;" + h.line; }).join("、") + "，结算时评级降一档</span>";
       } else {
         tag = '<span class="pv-ok">不触发短板，不崩盘</span>';
       }
@@ -1212,7 +1212,7 @@
          截击出现时说明它只在这一章 */
       if (cat.key === "military") {
         if (S.turn >= RAID_LOCK_START && S.turn <= RAID_LOCK_END) {
-          opts += '<div class="lock-hint">袭扰美军补给已锁（T30—33）：赫尔困守底特律城内，暂无补给队可袭——可用「截击赫尔辎重」顶上。</div>';
+          opts += '<div class="lock-hint">袭扰美军补给已锁（T30—33）：赫尔困守底特律城内，暂无补给队可袭，可用「截击赫尔辎重」顶上。</div>';
         } else if (S.turn >= AMBUSH_START && S.turn <= AMBUSH_END) {
           opts += '<div class="lock-hint">「截击赫尔辎重」只在 T26—37 出现：趁赫尔的辎重队还在路上。</div>';
         }
@@ -1248,7 +1248,7 @@
     /* 部落联盟 */
     html += '<div class="gcard' + (S.alliance ? " active" : "") + '"><div class="gk">关键卡牌 · 一号 · 希望牌</div><div class="gt">部落联盟</div>';
     if (S.allianceLost) {
-      html += '<p class="ge">联盟已经崩散了。民心掉到 15 以下的那天，部落一个个走了——这张牌，再也打不回来了。</p>';
+      html += '<p class="ge">联盟已经崩散了。民心掉到 15 以下的那天，部落一个个走了，这张牌，再也打不回来了。</p>';
     } else if (S.alliance) {
       var nextJoin = S.allianceTurn + 4 * Math.ceil((S.turn - S.allianceTurn) / 4);
       html += '<p class="ge"><b>联盟已立。</b>军队 +20、民心 +15 已到账。之后每 4 回合有新部落加入（军队 +2、民心 +1）' + (nextJoin <= 73 ? "，下一次在第 " + nextJoin + " 回合。" : "。") + "守住它：民心 ≤15，联盟当场崩散。</p>";
@@ -1291,11 +1291,11 @@
     var revealed = S.alliance && S.prophet;
     html += '<div class="gcard' + (S.prohibition ? " active" : " locked") + '"><div class="gk">隐藏卡牌 · 三号</div><div class="gt">禁酒令</div>';
     if (!revealed) {
-      html += '<p class="ge">？？？——这张牌还没现身。先知说过，酒是部落散掉的根。但要把禁酒变成全联盟的规矩，还缺两个条件。</p><ul class="reqs">' +
+      html += '<p class="ge">？？？，这张牌还没现身。先知说过，酒是部落散掉的根。但要把禁酒变成全联盟的规矩，还缺两个条件。</p><ul class="reqs">' +
         reqLi(S.alliance, "部落联盟已立（" + (S.alliance ? "已立" : "未立") + "）") +
         reqLi(S.prophet, "先知支持（" + (S.prophet ? "已争取" : "未争取：外交行动「争取先知支持」") + "）") + "</ul>";
     } else if (S.prohibition) {
-      html += '<p class="ge"><b>禁酒令已打出。</b>禁酒持续生效，不用每回合花内政行动——等于每回合多 1 个行动点。每回合民心 +3、军队稳定，维持费金钱 −5。内政「禁酒」已锁定。</p>';
+      html += '<p class="ge"><b>禁酒令已打出。</b>禁酒持续生效，不用每回合花内政行动，等于每回合多 1 个行动点。每回合民心 +3、军队稳定，维持费金钱 −5。内政「禁酒」已锁定。</p>';
     } else {
       html += '<p class="ge">禁酒令一旦打出，禁酒持续生效，不用每回合花内政行动，等于每回合多 1 个行动点。民心 +3，军队稳定，但每回合要花 5 金维持，毛皮换酒的收入也没了。</p><ul class="reqs">' +
         reqLi(true, "部落联盟已立") +
@@ -1318,7 +1318,7 @@
       S.stats.army = clamp(S.stats.army + 20);
       S.stats.people = clamp(S.stats.people + 15);
       S.alliance = true; S.allianceTurn = S.turn;
-      pushLog('<span class="lt">打出卡牌「部落联盟」</span><br /><span class="neg">金钱 −8</span>、<span class="pos">军队 +20</span>、<span class="pos">民心 +15</span>——各部落的使者围着火堆盟誓：从今天起，我们是一个联盟。此牌不占行动点。');
+      pushLog('<span class="lt">打出卡牌「部落联盟」</span><br /><span class="neg">金钱 −8</span>、<span class="pos">军队 +20</span>、<span class="pos">民心 +15</span>，各部落的使者围着火堆盟誓：从今天起，我们是一个联盟。此牌不占行动点。');
       renderAll(null);
     });
     var mb = $("musketsBtn");
@@ -1328,7 +1328,7 @@
       S.stats.diplo = clamp(S.stats.diplo - 5);
       S.stats.army = clamp(S.stats.army + 25);
       S.muskets = true; S.musketsTurn = S.turn;
-      pushLog('<span class="lt">打出卡牌「英国火枪」</span><br /><span class="neg">金钱 −12</span>、<span class="neg">外交 −5</span>、<span class="pos">军队 +25</span>——英国人的枪到了，枪口还带着加拿大河水的冷气。此牌不占行动点。之后每 10 回合英国人要一次东西（外交 −2）。');
+      pushLog('<span class="lt">打出卡牌「英国火枪」</span><br /><span class="neg">金钱 −12</span>、<span class="neg">外交 −5</span>、<span class="pos">军队 +25</span>，英国人的枪到了，枪口还带着加拿大河水的冷气。此牌不占行动点。之后每 10 回合英国人要一次东西（外交 −2）。');
       renderAll(null);
     });
     var pb = $("prohibitionBtn");
@@ -1336,7 +1336,7 @@
       if (!prohibitionReady()) return;
       S.stats.money -= 6;
       S.prohibition = true; S.prohibitionTurn = S.turn;
-      pushLog('<span class="lt">打出卡牌「禁酒令」</span><br /><span class="neg">金钱 −6</span>——先知当众摔了酒坛：从今天起，联盟里不许再有威士忌。此牌不占行动点；之后每回合民心 +3、金钱 −5，内政「禁酒」锁定。');
+      pushLog('<span class="lt">打出卡牌「禁酒令」</span><br /><span class="neg">金钱 −6</span>，先知当众摔了酒坛：从今天起，联盟里不许再有威士忌。此牌不占行动点；之后每回合民心 +3、金钱 −5，内政「禁酒」锁定。');
       renderAll(null);
     });
   }
@@ -1376,9 +1376,9 @@
 
   /* ---------------- 回合结算 ---------------- */
   function checkFail() {
-    if (S.stats.money < 0) return { title: "国库见底", text: "毛皮卖完了，粮食也见底了。战士拿不到补给，部落拿不到礼物——一支没钱养的联盟，不用美国人来打，自己就会散。" };
-    if (S.stats.people <= 0) return { title: "民心崩盘", text: "酒、饥荒、征粮，一样样压下来，各村先是骂声，然后是各顾各——没有人心的联盟，连火堆都凑不齐了。先知的讲道再动人，也留不住已经散了的人。" };
-    if (S.stats.army < 0) return { title: "军无战心", text: "欠饷、败仗、缺枪——战士成批地逃散。美军举起进攻旗的时候，先知镇的栅栏后面只剩下打不动的枪和不愿打的人。" };
+    if (S.stats.money < 0) return { title: "国库见底", text: "毛皮卖完了，粮食也见底了。战士拿不到补给，部落拿不到礼物，一支没钱养的联盟，不用美国人来打，自己就会散。" };
+    if (S.stats.people <= 0) return { title: "民心崩盘", text: "酒、饥荒、征粮，一样样压下来，各村先是骂声，然后是各顾各，没有人心的联盟，连火堆都凑不齐了。先知的讲道再动人，也留不住已经散了的人。" };
+    if (S.stats.army < 0) return { title: "军无战心", text: "欠饷、败仗、缺枪，战士成批地逃散。美军举起进攻旗的时候，先知镇的栅栏后面只剩下打不动的枪和不愿打的人。" };
     if (S.stats.diplo < 0) return { title: "举世皆敌", text: "使节被逐、英国人翻脸、各部落各自求生。当全世界都默认美国可以动手的时候，先知镇连喊冤的地方都没有了。" };
     return null;
   }
@@ -1404,7 +1404,7 @@
       /* 试探议价：20% 谈崩——外交 +0、民心 −2，金钱照扣 */
       if (a.id === "probe" && Math.random() < 0.2) {
         fx.diplo = 0;
-        note += "。<span class=\"neg\">谈崩了</span>：中间人被美方轰了出来，外交 +0、民心 −2，金钱 −2 照扣——这一手白花了。";
+        note += "。<span class=\"neg\">谈崩了</span>：中间人被美方轰了出来，外交 +0、民心 −2，金钱 −2 照扣，这一手白花了。";
       }
       if (a.id === "ban") S.banThisTurn = true;
       if (a.id === "tribe") { S.tribes += 1; note += "。<span class=\"pos\">已联络部落 " + S.tribes + " 个</span>。"; }
@@ -1445,11 +1445,11 @@
         var td = applyFx({ army: -5, people: -3 });
         totalDelta.army += td.army; totalDelta.people += td.people;
         S.thamesOutcome = "survived";
-        lines.push("局势「泰晤士河之战」：<span class=\"pos\">活下来了</span>——军队 −5、民心 −3。英军主将临阵脱逃，肖尼战士独自顶住了哈里森的大军。");
+        lines.push("局势「泰晤士河之战」：<span class=\"pos\">活下来了</span>，军队 −5、民心 −3。英军主将临阵脱逃，肖尼战士独自顶住了哈里森的大军。");
       } else {
         S.thamesOutcome = "died";
         thamesDefeat = true;
-        lines.push("局势「泰晤士河之战」：<span class=\"neg\">特库姆塞战死</span>——军队不够，联盟在河边被打散了。");
+        lines.push("局势「泰晤士河之战」：<span class=\"neg\">特库姆塞战死</span>，军队不够，联盟在河边被打散了。");
       }
     } else {
       var efx = eventFxSettle(turnNo);
@@ -1460,7 +1460,7 @@
       if (ev.dyn === "tippecanoe") {
         S.tippecanoeOutcome = S.defense >= 3 ? "held" : "burned";
         if (S.tippecanoeOutcome === "held") lines.push('<span class="pos">先知镇守住了</span>：防御 ≥3 格，哈里森啃不动栅栏，撤了。');
-        else lines.push('<span class="neg">先知镇被烧了</span>：防御 &lt;3 格，粮食被毁——历史上，镇子确实被烧了，运动却活了下来。');
+        else lines.push('<span class="neg">先知镇被烧了</span>：防御 &lt;3 格，粮食被毁，历史上，镇子确实被烧了，运动却活了下来。');
       }
     }
     /* 联盟新部落加入：立盟后每 4 回合一个新部落（军队 +2、民心 +1），立盟当回合不算 */
@@ -1473,7 +1473,7 @@
     if (!thamesDefeat && S.muskets && turnNo > S.musketsTurn && (turnNo - S.musketsTurn) % 10 === 0) {
       var dd = applyFx({ diplo: -2 });
       totalDelta.diplo += dd.diplo;
-      lines.push('<span class="neg">英国人的要求</span>：外交 −2——枪是给了，条件也跟着来了。');
+      lines.push('<span class="neg">英国人的要求</span>：外交 −2，枪是给了，条件也跟着来了。');
     }
     /* 联盟崩散：民心 ≤15 且联盟在 → 联盟散（军队 −10、民心 −5，再也立不回来） */
     if (!thamesDefeat && S.alliance && S.stats.people <= 15) {
@@ -1481,7 +1481,7 @@
       S.allianceLost = true;
       var bd = applyFx({ army: -10, people: -5 });
       totalDelta.army += bd.army; totalDelta.people += bd.people;
-      lines.push('<span class="neg">联盟崩散</span>：民心 ≤15，部落一个个走了——军队 −10、民心 −5，且再也立不回来。');
+      lines.push('<span class="neg">联盟崩散</span>：民心 ≤15，部落一个个走了，军队 −10、民心 −5，且再也立不回来。');
     }
 
     pushLog('<span class="lt">第 ' + turnNo + " 回合 · " + fmtDate(turnNo) + "</span><br />" + lines.join("<br />"));
@@ -1489,7 +1489,7 @@
     /* 4) 失败判定（先于钳制，让玩家看到跌破 0 的真实数字）。
        泰晤士河战死不触发挽回；绝境求生只救金钱/民心崩盘，一局一次，第 73 回合禁用。 */
     if (thamesDefeat) {
-      showFail({ title: "泰晤士河战死", text: "1813 年 10 月 5 日，泰晤士河边。英军主将临阵脱逃，肖尼战士独自面对哈里森的大军——特库姆塞战死，联盟随之崩散。原本的命运链，一环不差地走完了。这一局，没有挽回。" }, turnNo, totalDelta);
+      showFail({ title: "泰晤士河战死", text: "1813 年 10 月 5 日，泰晤士河边。英军主将临阵脱逃，肖尼战士独自面对哈里森的大军，特库姆塞战死，联盟随之崩散。原本的命运链，一环不差地走完了。这一局，没有挽回。" }, turnNo, totalDelta);
       return;
     }
     var fail = checkFail();
@@ -1526,11 +1526,11 @@
     ["money", "people", "army", "diplo"].forEach(function (k) { S.stats[k] = clamp(S.stats[k]); });
     if (turnNo >= 73) { showSettlement(totalDelta); return; }
     var CH = {
-      4: "第一章结束 · 提佩卡诺之后——先知镇还在，联盟的路才刚开始",
-      25: "第二章 · 宣战——美国对英国宣战，边境燃起战火",
-      38: "第三章 · 僵持——昆斯顿之后，英国人开始把你们当盟友",
-      56: "第四章 · 败退——约克被烧，防线一路后撤",
-      71: "第五章 · 泰晤士河——伊利湖丢了，决战只剩一回合"
+      4: "第一章结束 · 提佩卡诺之后，先知镇还在，联盟的路才刚开始",
+      25: "第二章 · 宣战，美国对英国宣战，边境燃起战火",
+      38: "第三章 · 僵持，昆斯顿之后，英国人开始把你们当盟友",
+      56: "第四章 · 败退，约克被烧，防线一路后撤",
+      71: "第五章 · 泰晤士河，伊利湖丢了，决战只剩一回合"
     };
     if (CH[turnNo]) {
       S.chapterNote = CH[turnNo];
@@ -1549,9 +1549,9 @@
     var s = S.stats;
     var moneyCrash = s.money < 0, peopleCrash = s.people <= 0;
     var html = "";
-    if (moneyCrash) html += "<p>国库见底了。本回合结算后金钱是 −" + (-s.money) + "（差 " + (-s.money) + " 金）。变卖最后的毛皮和私藏，把金钱补回 0，勉强撑住——但民心 −2，各村都知道首领在典当家底了。</p>";
-    if (peopleCrash) html += "<p>民心崩盘了。本回合结算后民心是 " + s.people + "（≤0）。先知出面讲道、开仓分掉最后一点粮，把民心拉回 1——但金钱 −2，粮仓见底了。</p>";
-    if (moneyCrash && peopleCrash) html += "<p>这一次不收代价——已经没有东西可以卖了。</p>";
+    if (moneyCrash) html += "<p>国库见底了。本回合结算后金钱是 −" + (-s.money) + "（差 " + (-s.money) + " 金）。变卖最后的毛皮和私藏，把金钱补回 0，勉强撑住，但民心 −2，各村都知道首领在典当家底了。</p>";
+    if (peopleCrash) html += "<p>民心崩盘了。本回合结算后民心是 " + s.people + "（≤0）。先知出面讲道、开仓分掉最后一点粮，把民心拉回 1，但金钱 −2，粮仓见底了。</p>";
+    if (moneyCrash && peopleCrash) html += "<p>这一次不收代价：已经没有东西可以卖了。</p>";
     $("rescueBody").innerHTML = html;
     $("rescueModal").hidden = false;
   }
@@ -1570,7 +1570,7 @@
     S.rescueUsed = true;
     S.pendingEnd = null;
     $("rescueModal").hidden = true;
-    pushLog('<span class="lt">绝境求生 · 本局唯一一次挽回</span><br />金钱回到 ' + s.money + "、民心回到 " + s.people + "——联盟还在，你也还在。但所有人都知道，这样的机会不会有第二次。");
+    pushLog('<span class="lt">绝境求生 · 本局唯一一次挽回</span><br />金钱回到 ' + s.money + "、民心回到 " + s.people + "，联盟还在，你也还在。但所有人都知道，这样的机会不会有第二次。");
     var fail2 = checkFail();
     if (fail2) { showFail(fail2, p.turnNo, p.delta); return; }
     finishTurn(p.delta, p.turnNo);
@@ -1597,8 +1597,8 @@
     var total = s.money + s.people + s.army + s.diplo;
     /* T73 评级线：根基已固 ≥304 · 勉强稳住 250—303 · 根基不稳 <250（束搜索最优 358 的 85%/70% 下取整） */
     var TIERS = [
-      { name: "根基已固", summary: "73 回合走完，两年的威士忌、宣战、败退与最后的决战都没能放散这个联盟。国库有余粮、先知镇还在、部落围着火堆没散——你把原本的命运链，一环一环全掰断了。" },
-      { name: "勉强稳住", summary: "73 回合走完，联盟还在你手里，泰晤士河边你活下来了——但账面并不宽裕。这一局是熬过来的，不是赢过来的。" },
+      { name: "根基已固", summary: "73 回合走完，两年的威士忌、宣战、败退与最后的决战都没能放散这个联盟。国库有余粮、先知镇还在、部落围着火堆没散，你把原本的命运链，一环一环全掰断了。" },
+      { name: "勉强稳住", summary: "73 回合走完，联盟还在你手里，泰晤士河边你活下来了，但账面并不宽裕。这一局是熬过来的，不是赢过来的。" },
       { name: "根基不稳", summary: "73 回合走完，你活着，联盟也还在，但根基并不稳，有短板已经见了底。活下去是真的，代价也是真的。" }
     ];
     var baseIdx = total >= 304 ? 0 : (total >= 250 ? 1 : 2);
@@ -1635,14 +1635,14 @@
     }
     $("endDetail").innerHTML =
       (S.rescueUsed ? "本局用过一次绝境求生。" : "") +
-      "逐项刻度——主资源（各 /100）：金钱 <b>" + s.money + " /100</b> · 民心 <b>" + s.people + " /100</b> · 军队 <b>" + s.army + " /100</b> · 外交 <b>" + s.diplo + " /100</b>，合计 <b>" + total + "</b> / 400；先知镇防御 <b>" + S.defense + " / 5 格</b>；已联络部落 <b>" + S.tribes + " 个</b>" +
+      "逐项刻度，主资源（各 /100）：金钱 <b>" + s.money + " /100</b> · 民心 <b>" + s.people + " /100</b> · 军队 <b>" + s.army + " /100</b> · 外交 <b>" + s.diplo + " /100</b>，合计 <b>" + total + "</b> / 400；先知镇防御 <b>" + S.defense + " / 5 格</b>；已联络部落 <b>" + S.tribes + " 个</b>" +
       (S.alliance ? "（联盟已立）" : S.allianceLost ? "（联盟已散）" : "（联盟未立）") +
       (S.muskets ? "；英国火枪已到手" : "") + (S.prohibition ? "；禁酒令已颁布" : "") +
       "；提佩卡诺：<b>" + (S.tippecanoeOutcome === "held" ? "守住" : S.tippecanoeOutcome === "burned" ? "被烧" : "—") + "</b>" +
       "。评级线：根基已固 ≥304 · 勉强稳住 250—303 · 根基不稳 &lt;250；短板线：金钱 &lt;1、民心 / 军队 / 外交任一项 &lt;20 触发短板，只降一档、不叠加。" +
       " 尾声缴获预览：军队 " + s.army + " → " + batches + " 批枪炮补给，外交 " + s.diplo + (s.diplo >= 50 ? " ≥50 留得住" : " &lt;50 留不住") + "，预计留 " + kept + " 批（尾声分 +5/批，不计入主线评级）。";
     var nc = document.querySelector("#endScreen .next-chapter");
-    if (nc) nc.innerHTML = "<b>尾声预告 · 攻占底特律（T74—T77）</b><br />泰晤士河活下来了，底特律就在眼前。1812 年 8 月，特库姆塞帮英国人拿下底特律，美军投降，缴获大量枪炮和补给——这一回，轮到你自己去拿。军队定缴多少（&lt;40: 0 批 · 40–59: 1 批 · 60–79: 2 批 · ≥80: 3 批），外交 ≥50 才留得住（每批 +5 分，单独记，不计入上面的主线评级）。尾声没有绝境求生。";
+    if (nc) nc.innerHTML = "<b>尾声预告 · 攻占底特律（T74—T77）</b><br />泰晤士河活下来了，底特律就在眼前。1812 年 8 月，特库姆塞帮英国人拿下底特律，美军投降，缴获大量枪炮和补给，这一回，轮到你自己去拿。军队定缴多少（&lt;40: 0 批 · 40–59: 1 批 · 60–79: 2 批 · ≥80: 3 批），外交 ≥50 才留得住（每批 +5 分，单独记，不计入上面的主线评级）。尾声没有绝境求生。";
     $("epiStartBtn").hidden = false;
     $("board").hidden = true;
     $("endScreen").hidden = false;
@@ -1670,7 +1670,7 @@
     if (E.step === 74) {
       box.innerHTML = head +
         "<h2>第 74 回合 · 唯一决断</h2>" +
-        "<p>泰晤士河的血还没干，底特律就在前面。前世，1812 年 8 月特库姆塞帮英国人拿下底特律，美军投降，缴获的枪炮补给堆成了山——但功劳和战利品，最后都算在了英国人头上。这一世，你活下来了，这座城，该由你自己去拿。</p>" +
+        "<p>泰晤士河的血还没干，底特律就在前面。前世，1812 年 8 月特库姆塞帮英国人拿下底特律，美军投降，缴获的枪炮补给堆成了山，但功劳和战利品，最后都算在了英国人头上。这一世，你活下来了，这座城，该由你自己去拿。</p>" +
         "<p>缴获规模由<b>军队</b>定：≥80 是 3 批 · 60–79 是 2 批 · 40–59 是 1 批 · &lt;40 拿不到。留不留得住由<b>外交</b>定：≥50 留得住 · &lt;50 英国人会施压要回去。你的军队 " + s.army + "，对应 <b>" + E.batches + " 批</b>；你的外交 " + s.diplo + "，<b>" + (s.diplo >= 50 ? "留得住" : "留不住") + "</b>。</p>" +
         '<button type="button" class="choice-btn" id="epiA"><span class="on">A · 攻取底特律</span><span class="od">带上联盟的战士，拿下底特律，缴获枪炮补给。留得住多少，看外交。</span></button>' +
         '<button type="button" class="choice-btn" id="epiB"><span class="on">B · 不打，巩固联盟</span><span class="od">不去碰底特律。外交 +3、民心 +2：把联盟坐实，把胜利攥在自己手里。尾声评级单独记「全身而退」。</span></button>' +
@@ -1682,8 +1682,8 @@
     }
     if (E.step === 75) {
       var t75;
-      if (E.choice === "A") t75 = "<p>联盟的战士渡河向底特律进军。美军守将赫尔——就是当年被你们围过的那个赫尔——望着城外越聚越多的战士和英国炮兵，脸色发白。城里的美国商人开始打包细软。</p>";
-      else t75 = "<p>你站在泰晤士河边，看着底特律方向的炊烟。仗打完了，但联盟的路还长——与其为一座城跟英国人再起争执，不如先把各部落攥紧。</p>";
+      if (E.choice === "A") t75 = "<p>联盟的战士渡河向底特律进军。美军守将赫尔（就是当年被你们围过的那个赫尔）望着城外越聚越多的战士和英国炮兵，脸色发白。城里的美国商人开始打包细软。</p>";
+      else t75 = "<p>你站在泰晤士河边，看着底特律方向的炊烟。仗打完了，但联盟的路还长，与其为一座城跟英国人再起争执，不如先把各部落攥紧。</p>";
       box.innerHTML = head + "<h2>第 75 回合 · 底特律城下</h2>" + t75 +
         '<div class="fx-line">下回合预告 · 第 76 回合：' + (E.choice === "A" ? "缴获清点" : "联盟大会") + '</div>' +
         '<button type="button" class="big-btn" id="epiNext">继续 · 第 76 回合</button>';
@@ -1693,11 +1693,11 @@
     if (E.step === 76) {
       var t76;
       if (E.choice === "A") {
-        if (E.batches === 0) t76 = "<p>军队不够硬，底特律城下的缴获没你的份——美军投降了，但战利品被英国人先一步登记造册。你空手而归。</p>";
-        else if (E.kept === E.batches) t76 = "<p>缴获清点完毕：<b>" + E.batches + " 批枪炮补给</b>，一箱不少，全是你的。英国军官黑着脸，但外交桌上你占着理——他们只能认了。</p>";
+        if (E.batches === 0) t76 = "<p>军队不够硬，底特律城下的缴获没你的份，美军投降了，但战利品被英国人先一步登记造册。你空手而归。</p>";
+        else if (E.kept === E.batches) t76 = "<p>缴获清点完毕：<b>" + E.batches + " 批枪炮补给</b>，一箱不少，全是你的。英国军官黑着脸，但外交桌上你占着理，他们只能认了。</p>";
         else t76 = "<p>缴获清点到一半，英国人的施压就到了：外交不够硬，<b>" + E.batches + " 批缴获一箱都没留住</b>，全被英国人以「盟军统一调配」的名义拉走了。到手的东西，又丢了。</p>";
       } else {
-        t76 = "<p>联盟大会上，各部落的首领围着火堆，一个一个表态：跟着特库姆塞走。没有底特律的缴获，但也没有英国人的手伸进来——联盟，是你自己的。</p>";
+        t76 = "<p>联盟大会上，各部落的首领围着火堆，一个一个表态：跟着特库姆塞走。没有底特律的缴获，但也没有英国人的手伸进来，联盟，是你自己的。</p>";
       }
       box.innerHTML = head + "<h2>第 76 回合 · 清点</h2>" + t76 +
         '<div class="fx-line">下回合预告 · 第 77 回合：尾声结算</div>' +
@@ -1718,14 +1718,14 @@
       scoreHtml = "尾声结算分 <b>" + E.bonus + "</b>：缴获 " + E.batches + " 批，留住 " + E.kept + " 批（每批 +5）。";
     } else {
       rating = "到手又丢了";
-      scoreHtml = "尾声结算分 <b>0</b>：缴获 " + E.batches + " 批，留住 0 批——外交不够硬，英国人施压要了回去。";
+      scoreHtml = "尾声结算分 <b>0</b>：缴获 " + E.batches + " 批，留住 0 批，外交不够硬，英国人施压要了回去。";
     }
     box.innerHTML =
       '<div class="verdict">' + rating + "</div>" +
-      '<p class="lead">主线评级（第 73 回合）：<b>' + (S.finalVerdict || "") + "</b>——尾声分不计入主线评级，这里记的是另一笔账：前世的仇，报到什么份上。</p>" +
+      '<p class="lead">主线评级（第 73 回合）：<b>' + (S.finalVerdict || "") + "</b>，尾声分不计入主线评级，这里记的是另一笔账：前世的仇，报到什么份上。</p>" +
       "<p>" + scoreHtml + "</p>" +
       "<p>尾声终局：金钱 <b>" + s.money + " /100</b> · 民心 <b>" + s.people + " /100</b> · 军队 <b>" + s.army + " /100</b> · 外交 <b>" + s.diplo + " /100</b> · 先知镇防御 <b>" + S.defense + " / 5 格</b> · 已联络部落 <b>" + S.tribes + " 个</b>。</p>" +
-      "<p>1811 年先知镇的那只手，和 1813 年泰晤士河边、底特律城下的那只手，是同一只。这一次，命运链没有走完——是你把它走偏了。</p>" +
+      "<p>1811 年先知镇的那只手，和 1813 年泰晤士河边、底特律城下的那只手，是同一只。这一次，命运链没有走完，是你把它走偏了。</p>" +
       '<button type="button" class="big-btn" id="epiRestart">再打一局 · 换一种活法</button>';
     $("epiRestart").addEventListener("click", startGame);
   }

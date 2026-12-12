@@ -174,7 +174,7 @@ capitalFallen: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1846 年 4 月 25 日：美军越过格兰德河，边境开火。你是墨西哥的统治者——活过原本的命运。"]
+log: ["1846 年 4 月 25 日：美军越过格兰德河，边境枪声已响。你是墨西哥的统治者，得守住首都、撑过这场国运之战。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3];}
@@ -205,7 +205,7 @@ function playCard(s, card) {
 if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "guerrilla") { apply(s, [0,8,10,0]); s.log.unshift("打出：美军补给线受威胁，民心 +8、军事 +10。此后每 4 回合游击队可能扩编，苦战损失减轻。");}
-if (card === "europe_arms") { apply(s, [-18,0,25,3]); s.log.unshift("打出：金钱 −18，军事 +25、外交 +3。此后每 6 回合军火续供（金钱 −1、军事 +2）——依赖欧洲的代价。");}
+if (card === "europe_arms") { apply(s, [-18,0,25,3]); s.log.unshift("打出：金钱 −18，军事 +25、外交 +3。此后每 6 回合军火续供（金钱 −1、军事 +2），这是依赖欧洲的代价。");}
 if (card === "city_trap") { apply(s, [0,5,5,0]); s.log.unshift("打出隐藏牌：伏击与给养就位，民心 +5、军事 +5。美军若进城，街道就是陷阱。");}
 clamp(s);
 return true;
@@ -273,7 +273,7 @@ if (t === 51) {
 if (s.cards.city_trap) {
 if (s.army < 20) { s.capitalFallen = true; die(s, "capital_fall"); return "capital_fall";}
 apply(s, [6,8,-4,5]);
-s.log.unshift("查普尔特佩克之后美军进城——巷战陷阱发动！伏击与断粮让斯科特损失惨重，被迫后撤谈判：金钱 +6、民心 +8、军事 −4、外交 +5。墨西哥城守住了！");
+s.log.unshift("查普尔特佩克失守后美军长驱直入，正好撞进你埋好的巷战陷阱！伏击与断粮让斯科特损失惨重，被迫后撤谈判：金钱 +6、民心 +8、军事 −4、外交 +5。墨西哥城守住了！");
 return "capital_trap";
 }
 var score = s.army + s.capital * 8;
@@ -446,7 +446,7 @@ html += '<div class="meta">主线通关：活到瓜达卢佩-伊达尔戈条约�
 if (s.epilogueStep === 0) {
 html += '<div class="panel"><h2>复仇尾声 T66：俘获斯科特远征军</h2>'
 + "<p>这是通关后的复仇尾声（T66–T69，在条约之后），一次决断，不做第二段完整战役。"
-+ "斯科特的远征军正在撤退——军事定俘获规模（≥75 全军、≥55 主力、≥35 后卫），"
++ "斯科特的远征军正在撤退，军事定俘获规模（≥75 全军、≥55 主力、≥35 后卫），"
 + "外交定能不能保住成果（≥28 全留、≥16 少留一档、&lt;16 到手又丢）。</p>"
 + '<button class="card" data-epi="capture">合围斯科特远征军，俘获复仇</button>'
 + '<button class="card" data-epi="consolidate">巩固和约，全身而退'

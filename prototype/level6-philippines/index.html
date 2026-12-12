@@ -162,7 +162,7 @@ captured: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1899 年 2 月 14 日：马尼拉战役爆发十天，共和国军围攻马尼拉。你是阿奎纳多——活过原本的命运，不要在 1901 年被俘。"]
+log: ["1899 年 2 月 14 日：马尼拉战役开打第十天，共和国军围攻城下。你是阿奎纳多，这一局绝不能重演 1901 年被俘的旧事。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3];}
@@ -302,7 +302,7 @@ if (t === 77) {
 var eff = effectiveArmy(s);
 if (eff >= 42 || (s.cards.guerrilla && eff >= 32 && s.people >= 30)) {
 apply(s, [0,4,-6,0]);
-s.log.unshift("帕拉南突袭：美军直扑藏身处，你提前转移逃脱，民心 +4、军事 −6。历史上这一天阿奎纳多被俘——你没有。");
+s.log.unshift("帕拉南突袭：美军直扑藏身处，你提前转移逃脱，民心 +4、军事 −6。历史上阿奎纳多就在这一天被俘，这一回你脱身了。");
 return "capture_evaded";
 }
 s.captured = true; die(s, "captured"); return "captured";

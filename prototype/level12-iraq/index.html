@@ -160,7 +160,7 @@ captured: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1988 年 8 月 20 日：两伊战争结束。金钱 60、军事 55，但外交只有 20——提前准备，政权活到 1991 年 4 月 11 日停火。"]
+log: ["1988 年 8 月 20 日：两伊战争落幕。手里金钱 60、军事 55，外交却只有 20，得提前布局，把政权撑到 1991 年 4 月 11 日停火。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3]; }
@@ -192,7 +192,7 @@ function playCard(s, card) {
 if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "guard") { apply(s, [0,8,8,0]); s.log.unshift("打出「共和国卫队」：军事上升、民心 +8、军事 +8。此后每 4 回合可能有新卫队加入。"); }
-if (card === "scud") { apply(s, [-18,0,20,2]); s.log.unshift("打出「飞毛腿袭击以色列」：买飞毛腿金钱 −18，军事 +20、外交 +2，以色列受威胁、美国盟友分心。代价是依赖外援——每 6 回合维护支出金钱 −2、军事 +2。"); }
+if (card === "scud") { apply(s, [-18,0,20,2]); s.log.unshift("打出「飞毛腿袭击以色列」：买飞毛腿金钱 −18，军事 +20、外交 +2，以色列受威胁、美国盟友分心。代价是装备依赖外援，每 6 回合维护支出金钱 −2、军事 +2。"); }
 if (card === "oil") { apply(s, [0,5,5,0]); s.log.unshift("打出隐藏牌「点燃油井」：油井爆破与给养就位，民心 +5、军事 +5。地面战那天，烟雾会遮天。"); }
 clamp(s);
 return true;
@@ -229,7 +229,7 @@ if (s.diplo >= 30) { apply(s, [4,2,0,2]); s.log.unshift("欧佩克配额谈判�
 apply(s, [-4,-2,0,-2]); s.log.unshift("欧佩克配额谈判不利：金钱 −4、民心 −2、外交 −2。"); return "opec_weak";
 }
 if (t === 60) { apply(s, [-8,-3,0,-2]); s.log.unshift("债务危机，科威特拒绝免除战时贷款：金钱 −8、民心 −3、外交 −2。"); return "debt_crisis"; }
-if (t === 72) { apply(s, [10,5,0,-8]); s.log.unshift("入侵科威特！掠夺金钱 +10、民心 +5，但国际制裁随之而来，外交 −8，石油出口收益下降。丢科威特不算输——政权活下去才算赢。"); return "invade_kuwait"; }
+if (t === 72) { apply(s, [10,5,0,-8]); s.log.unshift("入侵科威特！掠夺金钱 +10、民心 +5，但国际制裁随之而来，外交 −8，石油出口收益下降。丢了科威特不算输，政权活下来才算赢。"); return "invade_kuwait"; }
 if (t === 80) {
 if (s.diplo >= 35) { apply(s, [0,3,0,4]); s.log.unshift("联合国最后通牒前外交斡旋见效：民心 +3、外交 +4。"); return "un_deadline_good"; }
 apply(s, [0,-3,0,-4]); s.log.unshift("联合国最后通牒，外交孤立：民心 −3、外交 −4。"); return "un_deadline_weak";

@@ -4,7 +4,7 @@
 `action_unlocked` / `action_display_name` / `effective_fx`）。
 原始数据：`simulator/level10/run_all_5k.json`（75,000 局）。
 复现：`cd simulator/level10 && python3 test_replay.py && python3 run_all.py`
-束搜索：`python3 beam.py --width 5000` / `--width 10000`（zero 模式）。
+束搜索：`python3 beam.py --width 5000` / `--width 10000`（零随机模式）。
 
 基线（合入版）：合理打法存活 33.2%（24,000 局），三张牌 99.7% / 99.6% / 49.7%，
 低噪声近最优 303，评级线 258/212。
@@ -16,7 +16,7 @@
 探针合理存活 30.50%，落回目标区间才跑全量。
 教训：金钱行动上锁 4 回合的级联远超直觉（第 7 关糖业上锁存活 44%→31%）。
 
-## A1 束搜索（补丁 1：束对束，zero 模式，基线实跑）
+## A1 束搜索（补丁 1：束对束，零随机模式，基线实跑）
 
 | 版本 | 宽 5,000 | 宽 10,000 | 终局（宽 10,000） |
 |---|---:|---:|---|

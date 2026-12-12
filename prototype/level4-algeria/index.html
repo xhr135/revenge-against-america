@@ -157,7 +157,7 @@ bombarded: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1815 年 4 月 7 日：奥马尔·阿迦靠政变继位迪伊。你是阿尔及尔的统治者——活过原本的命运。"]
+log: ["1815 年 4 月 7 日：奥马尔·阿迦政变继位迪伊。你是阿尔及尔的统治者，得顶住美军与英荷舰队的连番炮火。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3];}
@@ -190,15 +190,15 @@ s.cards[card] = true;
 if (card === "flagship") {
 s.usPause = 2;
 apply(s, [3,5,8,0]);
-s.log.unshift("打出：旗舰保卫战——马舒达号活过 1815 年 6 月，迪凯特丢了决定性胜利，美军攻势暂停 2 回合。金钱 +3、民心 +5、军事 +8。此后每 4 回合旗舰可能扩编，苦战损失减轻。");
+s.log.unshift("打出「旗舰保卫战」：马舒达号活过 1815 年 6 月，迪凯特没拿到决定性胜利，美军攻势暂停 2 回合。金钱 +3、民心 +5、军事 +8。此后每 4 回合旗舰可能扩编，苦战损失减轻。");
 }
 if (card === "alliance") {
 apply(s, [-15,0,25,3]);
-s.log.unshift("打出：巴巴里联盟——三城联合舰队，金钱 −15、军事 +25、外交 +3。此后每 6 回合联盟续供（金钱 −1、军事 +2）。");
+s.log.unshift("打出「巴巴里联盟」：三城联合舰队成军，金钱 −15、军事 +25、外交 +3。此后每 6 回合联盟续供（金钱 −1、军事 +2）。");
 }
 if (card === "hide_port") {
 apply(s, [-2,-4,5,0]);
-s.log.unshift("打出隐藏牌：空港藏船——舰队悄悄去了布日与奥兰，金钱 −2、民心 −4、军事 +5。英荷舰队若来炮轰，港口是空的。");
+s.log.unshift("打出隐藏牌「空港藏船」：舰队悄悄转移到布日与奥兰，金钱 −2、民心 −4、军事 +5。英荷舰队若来炮轰，港口是空的。");
 }
 clamp(s);
 return true;
@@ -225,7 +225,7 @@ if (t === 5) { apply(s, [0,-2,0,-2]); s.log.unshift("迪凯特带 10 艘战舰�
 if (t === 7) {
 if (choiceRefuse) {
 s.refusedUltimatum = true; apply(s, [0,3,0,-2]);
-s.log.unshift("你拒绝了迪凯特的最后通牒：交出俘虏、废除纳贡——绝不接受。民心 +3、外交 −2。这是旗舰牌的前提。");
+s.log.unshift("你当场回绝了迪凯特交出俘虏、废除纳贡的最后通牒。民心 +3、外交 −2。这是旗舰牌的前提。");
 return "refuse_ultimatum";
 }
 die(s, "forced_treaty"); return "forced_treaty";
@@ -243,7 +243,7 @@ return "gata_" + r;
 }
 if (t === 9) {
 if (s.usPause > 0) {
-s.log.unshift("迪凯特兵临阿尔及尔——但美军攻势暂停，舰队在港外徘徊，未敢动手。");
+s.log.unshift("迪凯特兵临阿尔及尔，但美军攻势受挫暂停，舰队只在港外徘徊，没敢动手。");
 return "decatur_paused";
 }
 apply(s, [-4,-4,0,-3]);
@@ -282,12 +282,12 @@ if (t === 51) {
 if (s.cards.hide_port) {
 if (s.army < 20) { s.bombarded = true; die(s, "bombarded"); return "bombarded";}
 apply(s, [6,8,-4,5]);
-s.log.unshift("1816 年 8 月 27 日英荷舰队炮轰阿尔及尔——却发现港口是空的！藏在布日与奥兰的舰队完好无损，炮口没东西可打，英荷只能谈判：金钱 +6、民心 +8、军事 −4、外交 +5。阿尔及尔守住了！");
+s.log.unshift("1816 年 8 月 27 日，英荷舰队猛轰阿尔及尔，炮弹落下去才发现港口早空了！藏在布日与奥兰的舰队完好无损，炮口没东西可打，英荷只能谈判：金钱 +6、民心 +8、军事 −4、外交 +5。阿尔及尔守住了！");
 return "empty_port";
 }
 if (s.cards.alliance) {
 apply(s, [0,5,-5,0]);
-s.log.unshift("1816 年 8 月 27 日英荷舰队炮轰阿尔及尔——三城联合舰队的威慑让炮轰没敢打满全程：民心 +5、军事 −5。阿尔及尔守住了！");
+s.log.unshift("1816 年 8 月 27 日，英荷舰队炮轰阿尔及尔，慑于三城联合舰队没敢打满全程：民心 +5、军事 −5。阿尔及尔守住了！");
 return "alliance_deters";
 }
 s.bombarded = true; die(s, "bombarded");
@@ -452,7 +452,7 @@ html += '<div class="meta">主线通关：活到第二份条约，阿尔及尔�
 if (s.epilogueStep === 0) {
 html += '<div class="panel"><h2>复仇尾声 T64：俘获美国商船</h2>'
 + "<p>这是通关后的复仇尾声（T64–T67，在条约之后），一次决断，不做第二段完整战役。"
-+ "美国商船队正在返航——军事定俘获规模（≥80 整支船队、≥60 多艘、≥40 一两艘、&lt;40 空手），"
++ "美国商船队正在返航，军事定俘获规模（≥80 整支船队、≥60 多艘、≥40 一两艘、&lt;40 空手），"
 + "外交定能不能保住成果（≥32 全留、≥18 少留一档、&lt;18 到手又丢）。</p>"
 + '<button class="card" data-epi="capture">出海俘获美国商船，复仇</button>'
 + '<button class="card" data-epi="consolidate">巩固条约，全身而退'

@@ -187,7 +187,7 @@ encircled: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1988 年 1 月：诺列加巩固权力，运河、军队、美国制裁都在你手里攥着——活过原本的命运。"]
+log: ["1988 年 1 月：诺列加坐稳权位，运河、军队与美国制裁全压在你肩上，得想办法熬过这场风暴。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3];}
@@ -219,15 +219,15 @@ if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "guerrilla") {
 apply(s, [-8,15,20,0]);
-s.log.unshift("打出：化整为零打游击——部队散进山里和城里，美军补给线受威胁，金钱 −8、民心 +15、军事 +20。此后每 4 回合 70% 有新游击队员加入（民心 +1、军事 +2），苦战损失减轻，巡逻缴获更多。");
+s.log.unshift("打出「化整为零打游击」：部队化整为零散进山里和城里，美军补给线受牵制，金钱 −8、民心 +15、军事 +20。此后每 4 回合 70% 有新游击队员加入（民心 +1、军事 +2），苦战损失减轻，巡逻缴获更多。");
 }
 if (card === "canal") {
 apply(s, [-12,0,20,5]);
-s.log.unshift("打出：运河杠杆——运河通行权作筹码，美军不敢全面封锁，金钱 −12、军事 +20、外交 +5。此后每 6 回合运河杠杆续供（金钱 −1、军事 +2）。");
+s.log.unshift("打出「运河杠杆」：拿运河通行权作筹码，美军不敢全面封锁，金钱 −12、军事 +20、外交 +5。此后每 6 回合运河杠杆续供（金钱 −1、军事 +2）。");
 }
 if (card === "nunciature") {
 apply(s, [-3,-4,5,0]);
-s.log.unshift("打出隐藏牌：教廷使馆——使馆通道早已备好，金钱 −3、民心 −4、军事 +5。美军若打进总统府，你人已经不在那里了。");
+s.log.unshift("打出隐藏牌「教廷使馆」：使馆通道早已打通，金钱 −3、民心 −4、军事 +5。美军若打进总统府，你人已经不在那里了。");
 }
 clamp(s);
 return true;
@@ -259,7 +259,7 @@ return "march_coup_" + r;
 if (t === 18) {
 if (choiceRefuse) {
 s.refusedOffer = true; apply(s, [0,3,0,-2]);
-s.log.unshift("你拒绝了美方的劝降：交出权力、流亡海外，换取安全——绝不接受。民心 +3、外交 −2。这是化整为零牌的前提。");
+s.log.unshift("美方开出条件让你交权流亡以换取安全，你直接拒了。民心 +3、外交 −2。这是化整为零牌的前提。");
 return "refuse_offer";
 }
 die(s, "surrendered"); return "surrendered";
@@ -300,7 +300,7 @@ if (t === 73) {
 if (s.cards.nunciature) {
 if (s.army < 20) { s.encircled = true; die(s, "trap_failed"); return "trap_failed";}
 apply(s, [4,8,-4,5]);
-s.log.unshift("1989 年 12 月 24 日：美军包围总统府——却发现你要找的人已经在教廷使馆里。美军不敢强攻使馆，谈判桌上你反占上风：金钱 +4、民心 +8、军事 −4、外交 +5。");
+s.log.unshift("1989 年 12 月 24 日：美军重兵合围总统府，冲进去却扑了个空，你人已经进了教廷使馆。美军不敢强攻使馆，谈判桌上你反占上风：金钱 +4、民心 +8、军事 −4、外交 +5。");
 return "nunciature_safe";
 }
 if (s.cards.canal) {
@@ -473,7 +473,7 @@ html += '<div class="meta">主线通关：活到 1990 年 1 月 31 日，统治�
 if (s.epilogueStep === 0) {
 html += '<div class="panel"><h2>复仇尾声 T77：逃往古巴建立流亡政府</h2>'
 + "<p>这是通关后的复仇尾声（T77–T80，1990 年 1 月 31 日之后），一次决断，不做第二段完整战役。"
-+ "美军还在搜捕你——带着队伍逃往古巴，在那里建立流亡政府。军事定逃亡规模（≥90 整支队伍、≥70 大部队伍、≥50 一小队、&lt;50 空手），"
++ "美军还在搜捕你，带着队伍逃往古巴，在那里建立流亡政府。军事定逃亡规模（≥90 整支队伍、≥70 大部队伍、≥50 一小队、&lt;50 空手），"
 + "外交定能不能保住成果（≥45 全留、≥25 少留一档、&lt;25 到手又丢）。民心 ≥50 且外交 ≥45 时，卡斯特罗公开接纳，尾声 +5 分。</p>"
 + '<button class="card" data-epi="escape">逃往古巴，建立流亡政府</button>'
 + '<button class="card" data-epi="consolidate">留在巴拿马，全身而退'

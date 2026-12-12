@@ -159,7 +159,7 @@ captured: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1965 年 2 月 1 日：美军大规模介入在即。外交 50、民心 70 是你的本钱——活过原本的命运，活到 1968 年春节攻势后。"]
+log: ["1965 年 2 月 1 日：美军大规模介入在即。手里有外交 50、民心 70 作底气，你得扛过轰炸，撑到 1968 年春节攻势之后。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3]; }
@@ -191,7 +191,7 @@ function playCard(s, card) {
 if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "trail") { apply(s, [0,8,8,0]); s.log.unshift("打出「胡志明小道」：补给线畅通、军事上升，民心 +8、军事 +8。此后每 4 回合可能有新部队沿小道南下。"); }
-if (card === "airdef") { apply(s, [-18,0,25,2]); s.log.unshift("打出「苏联防空网」：防空武器金钱 −18，军事 +25、外交 +2，美军空袭受挫。代价是依赖苏联——每 6 回合维护支出金钱 −2、军事 +2。"); }
+if (card === "airdef") { apply(s, [-18,0,25,2]); s.log.unshift("打出「苏联防空网」：防空武器金钱 −18，军事 +25、外交 +2，美军空袭受挫。代价是防空体系依赖苏联，每 6 回合维护支出金钱 −2、军事 +2。"); }
 if (card === "tet") { apply(s, [0,5,5,0]); s.log.unshift("打出隐藏牌「春节攻势」：攻势准备与给养就位，民心 +5、军事 +5。春节那天，美军防线会被突袭。"); }
 clamp(s);
 return true;

@@ -192,7 +192,7 @@ encircled: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1963 年 9 月 25 日：博什被推翻，三巨头上台。你是卡马尼奥，立宪派的军事领袖——活过原本的命运。"]
+log: ["1963 年 9 月 25 日：博什被推翻，三巨头上台。你是立宪派军事领袖卡马尼奥，得在政变与美军干涉里杀出活路。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3];}
@@ -224,15 +224,15 @@ if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "civilians") {
 apply(s, [-8,15,20,0]);
-s.log.unshift("打出：武装平民——武器发到了老百姓手里，金钱 −8、民心 +15、军事 +20。此后每 4 回合 70% 有新平民加入（民心 +1、军事 +2），苦战损失减轻，巡逻缴获更多。");
+s.log.unshift("打出「武装平民」：武器发到了老百姓手里，金钱 −8、民心 +15、军事 +20。此后每 4 回合 70% 有新平民加入（民心 +1、军事 +2），苦战损失减轻，巡逻缴获更多。");
 }
 if (card === "mediation") {
 apply(s, [-12,0,20,5]);
-s.log.unshift("打出：拉美调解——拉美国家出面调解，美军补给线受威胁，金钱 −12、军事 +20、外交 +5。此后每 6 回合拉美补给线续供（金钱 −1、军事 +2）。");
+s.log.unshift("打出「拉美调解」：拉美各国出面斡旋，美军补给线受牵制，金钱 −12、军事 +20、外交 +5。此后每 6 回合拉美补给线续供（金钱 −1、军事 +2）。");
 }
 if (card === "trap") {
 apply(s, [-3,-4,5,0]);
-s.log.unshift("打出隐藏牌：圣多明各巷战陷阱——伏击与给养早已埋好，金钱 −3、民心 −4、军事 +5。美军若打进市中心，市中心就是陷阱。");
+s.log.unshift("打出隐藏牌「圣多明各巷战陷阱」：伏击与给养早已埋好，金钱 −3、民心 −4、军事 +5。美军若打进市中心，市中心就是陷阱。");
 }
 clamp(s);
 return true;
@@ -259,7 +259,7 @@ if (t === 12) { apply(s, [0,-3,0,-2]); s.log.unshift("三巨头镇压立宪派�
 if (t === 15) {
 if (choiceRefuse) {
 s.refusedOffer = true; apply(s, [0,3,0,-2]);
-s.log.unshift("你拒绝了美方特使的劝降：放弃博什、接受三巨头，换取安全——绝不接受。民心 +3、外交 −2。这是武装平民牌的前提。");
+s.log.unshift("美方特使劝你放弃博什、承认三巨头以换取安全，你一口回绝。民心 +3、外交 −2。这是武装平民牌的前提。");
 return "refuse_offer";
 }
 die(s, "surrendered"); return "surrendered";
@@ -293,7 +293,7 @@ return "us_landing_" + r;
 if (t === 63) {
 if (s.cards.mediation) {
 apply(s, [0,-2,0,0]);
-s.log.unshift("美军封锁线收紧——但拉美国家盯着，美军不敢单方面进攻。民心 −2。");
+s.log.unshift("美军封锁线越收越紧，好在拉美各国盯着，美军不敢单方面强攻。民心 −2。");
 return "blockade_mediation";
 }
 apply(s, [-4,-4,0,-3]);
@@ -304,7 +304,7 @@ if (t === 71) {
 if (s.cards.trap) {
 if (s.army < 20) { s.encircled = true; die(s, "trap_failed"); return "trap_failed";}
 apply(s, [4,8,-4,5]);
-s.log.unshift("1965 年 9 月 3 日停火前夕，美军打进市中心——却一头撞进巷战陷阱！街垒、冷枪、逐屋争夺，伤亡上了电视，美国国内反战声起：金钱 +4、民心 +8、军事 −4、外交 +5。圣多明各守住了！");
+s.log.unshift("1965 年 9 月 3 日停火前夕，美军攻进市中心，正好一头撞进巷战陷阱！街垒、冷枪、逐屋争夺，伤亡上了电视，美国国内反战声起：金钱 +4、民心 +8、军事 −4、外交 +5。圣多明各守住了！");
 return "trap_sprung";
 }
 if (s.cards.mediation) {
@@ -490,7 +490,7 @@ html += '<div class="meta">主线通关：活到 1966 年 7 月 1 日第四共�
 if (s.epilogueStep === 0) {
 html += '<div class="panel"><h2>复仇尾声 T102：突破美军封锁线</h2>'
 + "<p>这是通关后的复仇尾声（T102–T105，在第四共和国成立之后），一次决断，不做第二段完整战役。"
-+ "美军封锁线把市中心围住——冲破它，市中心和乡下就连起来了。军事定突破规模（≥90 整条封锁线、≥70 多个街区、≥50 一两个街区、&lt;50 空手），"
++ "美军封锁线把市中心围住，冲破它，市中心和乡下就连起来了。军事定突破规模（≥90 整条封锁线、≥70 多个街区、≥50 一两个街区、&lt;50 空手），"
 + "外交定能不能保住成果（≥45 全留、≥25 少留一档、&lt;25 到手又丢）。民心 ≥50 且外交 ≥45 时，博什回国参选，尾声 +5 分。</p>"
 + '<button class="card" data-epi="breakthrough">冲破美军封锁线</button>'
 + '<button class="card" data-epi="consolidate">巩固第四共和国，全身而退'

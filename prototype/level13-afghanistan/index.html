@@ -189,7 +189,7 @@ encircled: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["2000 年 1 月：塔利班巩固政权，山区、部落、美国制裁都在你手里攥着——活过原本的命运。"]
+log: ["2000 年 1 月：塔利班稳住喀布尔，干旱、制裁与北方联盟步步紧逼，这一局得在群山与部落间撑过这场围剿。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3];}
@@ -221,15 +221,15 @@ if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "retreat") {
 apply(s, [-8,15,20,0]);
-s.log.unshift("打出：退入山区——部队散进兴都库什山，美军补给线受威胁，金钱 −8、民心 +15、军事 +20。此后每 4 回合 70% 有新游击队员加入（民心 +1、军事 +2），苦战损失减轻，巡逻缴获更多。");
+s.log.unshift("打出「退入山区」：主力撤进兴都库什山，美军补给线处处受袭，金钱 −8、民心 +15、军事 +20。此后每 4 回合 70% 有新游击队员加入（民心 +1、军事 +2），苦战损失减轻，巡逻缴获更多。");
 }
 if (card === "tribal") {
 apply(s, [-12,0,20,5]);
-s.log.unshift("打出：部落联盟——部落长老加入，买礼物和给养花了一大笔，金钱 −12、军事 +20、外交 +5。此后每 6 回合部落联盟续供（金钱 −1、军事 +2）。");
+s.log.unshift("打出「部落联盟」：部落长老答应入伙，礼物和给养花去一大笔，金钱 −12、军事 +20、外交 +5。此后每 6 回合部落联盟续供（金钱 −1、军事 +2）。");
 }
 if (card === "tora_bora") {
 apply(s, [-3,-4,5,0]);
-s.log.unshift("打出隐藏牌：托拉博拉陷阱——伏击圈早已布好，金钱 −3、民心 −4、军事 +5。美军若进山围剿，山谷会替你说话。");
+s.log.unshift("打出隐藏牌「托拉博拉陷阱」：山谷伏击圈早已布好，金钱 −3、民心 −4、军事 +5。美军若进山围剿，山谷会替你说话。");
 }
 clamp(s);
 return true;
@@ -270,7 +270,7 @@ if (t === 62) { apply(s, [0,-4,-2,-3]); s.log.unshift("2001 年 9 月 9 日马�
 if (t === 63) {
 if (choiceRefuse) {
 s.refusedOffer = true; apply(s, [0,3,0,-2]);
-s.log.unshift("你拒绝了美方的最后通牒：交出本·拉登，否则开战——绝不接受。民心 +3、外交 −2。这是退入山区牌的前提。");
+s.log.unshift("美方下达最后通牒要求交出本·拉登否则开战，你当场回绝。民心 +3、外交 −2。这是退入山区牌的前提。");
 return "refuse_offer";
 }
 die(s, "surrendered"); return "surrendered";
@@ -292,7 +292,7 @@ if (t === 71) {
 if (s.cards.tora_bora) {
 if (s.army < 20) { s.encircled = true; die(s, "trap_failed"); return "trap_failed";}
 apply(s, [4,8,-4,5]);
-s.log.unshift("2001 年 12 月 6 日：美军进山围剿托拉博拉——却走进了伏击圈，损失惨重，被迫谈判：金钱 +4、民心 +8、军事 −4、外交 +5。");
+s.log.unshift("2001 年 12 月 6 日：美军进山围剿托拉博拉，一脚踩进伏击圈，损失惨重后被迫坐上谈判桌：金钱 +4、民心 +8、军事 −4、外交 +5。");
 return "tora_bora_safe";
 }
 if (s.cards.tribal) {
@@ -483,7 +483,7 @@ html += '<div class="meta">主线通关：活到 2002 年 12 月 31 日，统治
 if (s.epilogueStep === 0) {
 html += '<div class="panel"><h2>复仇尾声 T110：山地伏击俘获美军巡逻队</h2>'
 + "<p>这是通关后的复仇尾声（T110–T113，2002 年 12 月 31 日之后），一次决断，不做第二段完整战役。"
-+ "一支美军巡逻队进了你的山谷——伏击它，俘虏能换回被关押的同伴和谈判筹码。军事定伏击规模（≥90 整支巡逻队、≥70 大部巡逻队、≥50 一小队、&lt;50 空手），"
++ "一支美军巡逻队进了你的山谷，伏击它，俘虏能换回被关押的同伴和谈判筹码。军事定伏击规模（≥90 整支巡逻队、≥70 大部巡逻队、≥50 一小队、&lt;50 空手），"
 + "外交定能不能保住成果（≥30 全留、≥15 少留一档、&lt;15 到手又丢）。民心 ≥50 且外交 ≥30 时，部落公开庇护，尾声 +5 分。</p>"
 + '<button class="card" data-epi="ambush">设伏，俘获这支巡逻队</button>'
 + '<button class="card" data-epi="consolidate">放他们走，全身而退'
@@ -491,7 +491,7 @@ html += '<div class="panel"><h2>复仇尾声 T110：山地伏击俘获美军巡�
 } else {
 var steps = [
 "T111：伏击圈合拢了，巡逻队的无线电被掐断，山谷里只剩下枪声和回音。",
-"T112：俘虏被带进了山洞，部落长老连夜赶来——人留在我们手里，谈判桌上就多一枚筹码。",
+"T112：俘虏押进山洞，部落长老连夜赶来。人留在手里，谈判桌上就多一枚硬筹码。",
 "T113：美军的搜救队在山口转了三天，什么也没找到；部落的电台已经播出了俘虏还活着的消息。"
 ];
 html += '<div class="panel"><h2>复仇尾声</h2><p>' + steps[s.epilogueStep - 1] + "</p>";

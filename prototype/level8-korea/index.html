@@ -159,7 +159,7 @@ captured: false, rescueUsed: false,
 alive: true, deathTurn: null, deathCause: null,
 phase: "main", epilogueStep: 0, epilogueChoice: null,
 epilogueGrade: null, epilogueScore: 0,
-log: ["1950 年 6 月 24 日：战争爆发前夜。你是进攻方，人民军军事 55——活过原本的命运，活到 1953 年停战。"]
+log: ["1950 年 6 月 24 日：战火前夜。你是进攻方，人民军开局军事 55，要顶住反扑一路打到 1953 年停战。"]
 };
 }
 function apply(s, fx) { s.money += fx[0]; s.people += fx[1]; s.army += fx[2]; s.diplo += fx[3]; }
@@ -191,7 +191,7 @@ function playCard(s, card) {
 if (!cardReady(s, card)) return false;
 s.cards[card] = true;
 if (card === "guerrilla") { apply(s, [0,8,8,0]); s.log.unshift("打出「后方游击战」：美军补给线受威胁、军事压力减轻，民心 +8、军事 +8。此后每 4 回合可能有新游击队加入。"); }
-if (card === "cpv") { apply(s, [-18,0,25,2]); s.log.unshift("打出「中国人民志愿军」：给养金钱 −18，军事 +25、外交 +2。代价是依赖中国——此后每 6 回合给养支出金钱 −2、军事 +2。"); }
+if (card === "cpv") { apply(s, [-18,0,25,2]); s.log.unshift("打出「中国人民志愿军」：给养金钱 −18，军事 +25、外交 +2。代价是后勤依赖中国，此后每 6 回合给养支出金钱 −2、军事 +2。"); }
 if (card === "chosin") { apply(s, [0,5,5,0]); s.log.unshift("打出隐藏牌「长津湖陷阱」：山地伏击与给养就位，民心 +5、军事 +5。美军进山，就是陷阱。"); }
 clamp(s);
 return true;
