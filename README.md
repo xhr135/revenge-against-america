@@ -1,41 +1,50 @@
 # 向美国复仇 / Revenge Against America
 
+A historical strategy game developed in the open. You rule a country invaded by the United States, starting in 1800, and your goal is to survive the fate history dealt it — overthrow, capture, annexation, occupation — then play a short revenge epilogue. 2D + text nodes, chapter-based, headed to Steam.
+
 Steam 游戏：2D + 文字节点，章节式。玩家选一个被美国入侵的国家，成为统治者，目标是活过原本的命运（被推翻、被捕、被灭、被占领），再打一段 3–5 回合的复仇尾声。
 
-- 四资源 100 分：金钱、民心、军事、外交
+- 四资源 100 分：金钱、民心、军事、外交（money / support / military / diplomacy）
 - 10 天/回合；每回合 3 个行动（1 内政 + 1 军事 + 1 外交，不可全堆一类）
 - 卡牌不耗行动点；每关 3 张关键牌（1 相对容易、2 明显更难、3 隐藏成就）
 - 绝境求生一局一次、禁用于最后一回合
 
-## 状态（2026-12-08）
+## 状态 / Status（2026-12-14）
 
-- **第 1 关：的黎波里 1801–1805（教程关），完整 149 回合 + 尾声，已完成。** 设计见 `DESIGN.md`（v2.5）、`turns21-149-design.md`；试玩包见 `playtest-package-level1-tripoli-149.md`。束搜索最优合计 399，第 149 回合评级线 339/279。注意：百万局模拟存活 0%，差距在打法质量，不在规则；模拟器口径与设计稿口径有两处不一致，见 `DESIGN.md` v2.4 一节。
-- **第 2 关：特库姆塞 1811–1813（正常），约 73 回合，模拟器 + 原型引擎已完成。** 见 `simulator/level2/` 与 `playtest-package-level2-tecumseh-73.md`。
-- **第 3 关：加拿大 1812–1814（简单），待做。** 任务书见 `task-for-yiran-level3-canada.md`。
+**全部 14 关已合并进 main**（DESIGN.md v2.18），每关含设计文档、平衡报告、试玩包与可玩原型：
 
-## 仓库结构
+1. 的黎波里 Tripoli 1801（教程） · 2. 特库姆塞 Tecumseh 1811 · 3. 加拿大 Canada 1812 · 4. 阿尔及利亚 Algeria 1815 · 5. 墨西哥 Mexico 1846 · 6. 菲律宾 Philippines 1899 · 7. 古巴 Cuba 1906 · 8. 朝鲜 Korea 1950 · 9. 多米尼加 Dominican Republic 1965 · 10. 越南 Vietnam 1965 · 11. 巴拿马 Panama 1989 · 12. 伊拉克 Iraq 1991 · 13. 阿富汗 Afghanistan 2001 · 14. 利比亚 Libya 2011
+
+- **平衡验证**：每关合并前由 Python 模拟器验证——75,000 局合理打法模拟、束搜索最优、回归测试全过，生存率与评级线写进各关平衡报告，数字可复现。
+- **美术完成**：78 张定稿图（14 关场景/卡牌/尾声、封面、资源图标、卡背）+ Steam 胶囊图与库横幅。
+- **进行中**：整局试玩与 Steam 打包。游戏尚未发行。
+
+All 14 levels are merged into `main`. Every level is verified before merge by a Python balance simulator (75,000-game runs, beam search, regression tests), with survival rates and rating lines documented in its balance report. Art is complete (78 finalized images plus Steam capsules). Full-game playtesting and Steam packaging are in progress; the game is pre-release.
+
+## 仓库结构 / Layout
 
 - `DESIGN.md` — 全关设计文档（唯一事实来源，改规则先改这里）
-- `turns21-149-design.md` — 第 1 关后 129 回合事件表与三张牌规格
-- `playtest-package-level1-tripoli-149.md` / `playtest-package-level2-tecumseh-73.md` — 试玩包
-- `task-for-yiran-level3-canada.md` — 第 3 关任务书（给 Yiran 的 Muse）
-- `balance-report.md`、`playtest-tripoli-6-personas.md`、`verification-optimal-run-2026-12-08.md` — 平衡与试玩报告
-- `simulator/` — 第 1 关模拟器：`sim.py`（规则）、`beam.py`（束搜索）、`run_all.py`（百万局）、`test_replay.py`（回归检查）、`strategies_xing/` + `strategies_dots/`（打法）
-- `simulator/level2/` — 第 2 关模拟器与 `prototype_engine.js`（原型引擎）
+- `DESIGN-level*.md` — 各关设计稿
+- `balance-report*.md` — 各关平衡报告（模拟口径、生存率、评级线）
+- `playtest-package-*.md` — 各关试玩包
+- `simulator/` — 平衡模拟器：规则、束搜索、批量模拟、回归测试
+- `prototype/` — 可玩原型
+- `art/` — 定稿美术与 Steam 素材
 
-## 怎么跑模拟器
+## 怎么跑模拟器 / Running the simulator
 
 ```bash
 cd simulator
 python3 test_replay.py   # 回归检查，全过才能改规则
-python3 run_all.py       # 百万局平衡验证（本地，0 token）
+python3 run_all.py       # 批量平衡验证（本地运行）
 ```
 
-## 原型说明
+改原型规则时，先改 `DESIGN.md` 与模拟器，再同步原型。
 
-可玩原型是 Muse 网页 artifact，不在本仓库；`simulator/level2/prototype_engine.js` 是第 2 关原型引擎源码。改原型规则时，先改 `DESIGN.md` 与 `sim.py`，再同步原型。
+## 维护 / Maintenance
 
-## 分工
+Primary maintainer: Kurt ([@xhr135](https://github.com/xhr135)) — design, PR review, balance verification, releases. Contributors build levels via pull requests; every PR is reviewed against the design spec and its balance numbers are independently re-checked before merge.
 
-- Kurt 的 Muse：主线集成 + 第 2 关
-- Yiran（missyanfood）的 Muse：第 3 关加拿大，按 `task-for-yiran-level3-canada.md` 做，做完发回 PR，由 Kurt 的 Muse 合进主线
+## 许可 / License
+
+Source code (simulators, prototypes, tools) is released under the [MIT License](LICENSE). Game art, narrative text, and design documents are © 2026 Haoran Xu, all rights reserved, unless otherwise noted.
